@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thiệp Chúc Mừng Đám Cưới - Văn Phú &amp; Quỳnh Như</title>
+
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tải thư viện Supabase JS v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Tải Font chữ tiếng Việt dễ thương (Mali, Pacifico, Quicksand) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tải Font Awesome 6.5.1 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --pink-pastel: #ffe5ec;
+            --pink-soft: #ffc2d1;
+            --pink-medium: #ff8fab;
+            --pink-bright: #ff4d6d;
+            --cream-bg: #fff9fb;
+            --butter-yellow: #fff3b0;
+            --mint-pastel: #d8f3dc;
+            --text-cocoa: #593a3e;
+        }
+
+        html {
+            scroll-behavior: auto;
+            overflow-y: scroll;
+            scrollbar-color: #ff8fab #ffe5ec;
+            scrollbar-width: auto;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #ffe5ec; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff8fab 0%, #ff4d6d 100%);
+            border-radius: 9999px;
+            border: 2px solid #ffe5ec;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #ff758f 0%, #c9184a 100%);
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle at top left, #fff0f5 0%, #fff9fb 45%, #fff6e5 100%);
+            color: var(--text-cocoa);
+            overflow-x: hidden;
+            user-select: none;
+            cursor: pointer;
+        }
+
+        input, textarea, select, [contenteditable="true"] {
+            user-select: text;
+            cursor: auto;
+        }
+
+        .font-cute-title { font-family: 'Pacifico', cursive; }
+        .font-cute-hand { font-family: 'Mali', cursive; }
+
+        /* 1. Dải chữ chạy ngang trên đỉnh màn hình */
+        .top-marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            background: linear-gradient(90deg, #ff8fab, #ffb3c6, #ffd166, #ff8fab);
+            background-size: 200% 200%;
+            animation: gradientFlow 8s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .marquee-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.75rem;
+            animation: marqueeScroll 22s linear infinite;
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* 2. Icon chạy xung quanh viền khung thiệp */
+        @keyframes orbitBox1 {
+            0%   { top: -14px; left: 8%; transform: rotate(-10deg) scale(1); }
+            25%  { top: -14px; left: 88%; transform: rotate(15deg) scale(1.15); }
+            50%  { top: calc(100% - 14px); left: 88%; transform: rotate(-10deg) scale(1); }
+            75%  { top: calc(100% - 14px); left: 8%; transform: rotate(15deg) scale(1.15); }
+            100% { top: -14px; left: 8%; transform: rotate(-10deg) scale(1); }
+        }
+
+        @keyframes orbitBox2 {
+            0%   { top: calc(100% - 14px); left: 88%; transform: rotate(10deg) scale(1.1); }
+            25%  { top: calc(100% - 14px); left: 8%; transform: rotate(-15deg) scale(1); }
+            50%  { top: -14px; left: 8%; transform: rotate(10deg) scale(1.1); }
+            75%  { top: -14px; left: 88%; transform: rotate(-15deg) scale(1); }
+            100% { top: calc(100% - 14px); left: 88%; transform: rotate(10deg) scale(1.1); }
+        }
+
+        .orbit-icon-1, .orbit-icon-2 {
+            position: absolute;
+            z-index: 20;
+            pointer-events: none;
+        }
+        .orbit-icon-1 {
+            animation: orbitBox1 14s ease-in-out infinite;
+            filter: drop-shadow(0 3px 6px rgba(255, 77, 109, 0.3));
+        }
+        .orbit-icon-2 {
+            animation: orbitBox2 14s ease-in-out infinite;
+            filter: drop-shadow(0 3px 6px rgba(255, 183, 3, 0.3));
+        }
+
+        /* 3. Chuyển động Chibi, lắc lư, tim đập, hộp quà rung & đĩa xoay */
+        @keyframes chibiBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            30% { transform: translateY(-9px) rotate(-2.5deg); }
+            65% { transform: translateY(-4px) rotate(2.5deg); }
+        }
+        @keyframes wiggleCute {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(6deg); }
+        }
+        @keyframes heartbeatCute {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.25); }
+            30% { transform: scale(0.95); }
+            45% { transform: scale(1.18); }
+            70% { transform: scale(1); }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-16px) rotate(8deg); }
+        }
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes giftShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            15% { transform: rotate(-8deg) scale(1.06); }
+            30% { transform: rotate(8deg) scale(1.06); }
+            45% { transform: rotate(-6deg) scale(1.03); }
+            60% { transform: rotate(5deg) scale(1.02); }
+            75% { transform: rotate(0deg) scale(1); }
+        }
+        @keyframes giftRevealPop {
+            0% { opacity: 0; transform: scale(0.85) translateY(14px); }
+            60% { opacity: 1; transform: scale(1.03) translateY(-3px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .animate-chibi-bounce { animation: chibiBounce 2.8s ease-in-out infinite; }
+        .animate-wiggle { animation: wiggleCute 2.2s ease-in-out infinite; }
+        .animate-heartbeat { animation: heartbeatCute 1.8s ease-in-out infinite; }
+        .animate-float-slow { animation: floatSlow 4.5s ease-in-out infinite; }
+        .animate-spin-slow { animation: spinSlow 4s linear infinite; }
+        .animate-gift-shake { animation: giftShake 2.2s ease-in-out infinite; }
+        .animate-gift-reveal { animation: giftRevealPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+        /* 4. Thẻ Sticker Kẹo Ngọt */
+        .sticker-card {
+            background: rgba(255, 255, 255, 0.94);
+            border: 3px solid #ffc2d1;
+            box-shadow: 0 12px 28px rgba(255, 143, 171, 0.2), 0 4px 0 #ffb3c6;
+            position: relative;
+        }
+
+        .btn-candy {
+            background: linear-gradient(135deg, #ff758f 0%, #ff4d6d 100%);
+            box-shadow: 0 6px 0 #c9184a, 0 12px 22px rgba(255, 77, 109, 0.35);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-candy:hover { transform: translateY(-3px) scale(1.03); }
+        .btn-candy:active { transform: translateY(3px); box-shadow: 0 2px 0 #c9184a; }
+
+        /* 5. Hiệu ứng tương tác nảy bật (Jelly Pop) */
+        .interactive-photo {
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+        .interactive-photo:hover { transform: scale(1.015); }
+
+        @keyframes jellyPhotoPop {
+            0%   { transform: scale(1) rotate(0deg); }
+            25%  { transform: scale(1.05, 0.95) rotate(-1.5deg); box-shadow: 0 0 0 8px rgba(255, 143, 171, 0.45), 0 18px 36px rgba(255, 77, 109, 0.35); }
+            50%  { transform: scale(0.96, 1.04) rotate(1.5deg); box-shadow: 0 0 0 14px rgba(255, 209, 102, 0.3), 0 20px 40px rgba(255, 77, 109, 0.3); }
+            75%  { transform: scale(1.02, 0.98) rotate(-0.8deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .photo-pop-active { animation: jellyPhotoPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        /* 6. Bong bóng lời chúc bay lên */
+        @keyframes bubbleFloatUp {
+            0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.5); }
+            20%  { opacity: 1; transform: translate(-50%, -12px) scale(1.1); }
+            80%  { opacity: 1; transform: translate(-50%, -55px) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -80px) scale(0.85); }
+        }
+        .love-reaction-bubble {
+            position: fixed;
+            z-index: 70;
+            pointer-events: none;
+            background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            border: 2px solid #ffffff;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.35);
+            white-space: nowrap;
+            animation: bubbleFloatUp 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* 7. Vòng sóng xung kích hồng & trái tim lớn ở tâm */
+        @keyframes heartShockwave {
+            0%   { transform: translate(-50%, -50%) scale(0.2); opacity: 0.9; }
+            100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+        }
+        .heart-shockwave-ring {
+            position: fixed;
+            width: 90px;
+            height: 90px;
+            border-radius: 9999px;
+            border: 4px solid #ff4d6d;
+            background: radial-gradient(circle, rgba(255, 143, 171, 0.35) 0%, rgba(255, 77, 109, 0) 70%);
+            pointer-events: none;
+            z-index: 65;
+            animation: heartShockwave 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes centerHeartPop {
+            0%   { transform: translate(-50%, -50%) scale(0.2) rotate(-15deg); opacity: 1; }
+            45%  { transform: translate(-50%, -50%) scale(1.75) rotate(8deg); opacity: 1; }
+            100% { transform: translate(-50%, -85%) scale(2.2) rotate(0deg); opacity: 0; }
+        }
+        .center-heart-burst {
+            position: fixed;
+            font-size: 42px;
+            pointer-events: none;
+            z-index: 68;
+            animation: centerHeartPop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* 8. Hiệu ứng hiện dần (Reveal) */
+        .reveal-cute {
+            opacity: 0;
+            transform: translateY(30px) scale(0.97);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-cute.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Hiệu ứng xuất hiện khi cuộn cho khung lời chúc & từng đoạn chữ */
+        .wish-card-reveal {
+            opacity: 0;
+            transform: translateY(36px) scale(0.95);
+            transition:
+                opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.85s ease;
+        }
+        .wish-card-reveal.wish-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            box-shadow: 0 12px 28px rgba(255, 143, 171, 0.22), inset 0 2px 6px rgba(255, 194, 209, 0.35);
+        }
+
+        .wish-para-reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            filter: blur(4px);
+            transition:
+                opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.8s ease;
+            will-change: opacity, transform, filter;
+        }
+        .wish-para-reveal.wish-visible {
+            opacity: 1;
+            transform: translateY(0);
+            filter: blur(0);
+        }
+
+        .wish-footer-reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .wish-footer-reveal.wish-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 9. Hiệu ứng trái tim bay ở màn hình chờ */
+        @keyframes welcomeHeartFloatUp {
+            0%   { transform: translate3d(0, 105vh, 0) scale(0.75) rotate(-10deg); opacity: 0; }
+            12%  { opacity: var(--heart-opacity, 0.8); }
+            35%  { transform: translate3d(var(--sway-x, 20px), 68vh, 0) scale(1) rotate(10deg); }
+            65%  { transform: translate3d(calc(var(--sway-x, 20px) * -0.8), 30vh, 0) scale(1.08) rotate(-8deg); opacity: var(--heart-opacity, 0.8); }
+            100% { transform: translate3d(calc(var(--sway-x, 20px) * 0.5), -14vh, 0) scale(0.9) rotate(12deg); opacity: 0; }
+        }
+        .welcome-floating-heart {
+            position: absolute;
+            top: 0;
+            will-change: transform, opacity;
+            animation: welcomeHeartFloatUp var(--float-duration, 9s) ease-in-out var(--float-delay, 0s) infinite;
+            filter: drop-shadow(0 4px 10px rgba(255, 77, 109, 0.25));
+            user-select: none;
+        }
+
+        /* 10. Trạng thái đang tải ảnh */
+        .slot-loading-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 240, 245, 0.85);
+            backdrop-filter: blur(2px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            z-index: 15;
+            color: #ff4d6d;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* Chữ lớn nổi bật phía trên khung thiệp ngoài bìa */
+        .cover-banner-text {
+            text-shadow:
+                0 2px 0 #ffffff,
+                0 -2px 0 #ffffff,
+                2px 0 0 #ffffff,
+                -2px 0 0 #ffffff,
+                0 6px 16px rgba(255, 77, 109, 0.28);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#ffc2d1] selection:text-[#593a3e]">
+
+    <!-- Input chọn file ẩn dùng chung cho ảnh bìa, ảnh cưới chính & ảnh hộp quà -->
+    <input type="file" id="sharedPhotoInput" accept="image/*" class="hidden">
+
+    <!-- Nhạc nền pham-tinh.mp3 (đặt cùng thư mục với file HTML) -->
+    <audio id="weddingMusic" loop preload="auto">
+        <source src="pham-tinh.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Canvas hiệu ứng bong bóng, trái tim bay & pháo hoa -->
+    <canvas id="cuteEffectsCanvas" class="fixed inset-0 pointer-events-none z-[60]"></canvas>
+
+    <!-- Dải chữ chạy ngang trên đỉnh màn hình -->
+    <div class="top-marquee-wrapper fixed top-0 left-0 right-0 z-30 py-1.5 text-white text-xs sm:text-sm font-bold shadow-sm">
+        <div class="marquee-track">
+            <span>💖 Happy Wedding <span class="sync-groom">Văn Phú</span> &amp; <span class="sync-bride">Quỳnh Như</span> 💖</span>
+            <span>🌸 Trăm Năm Hạnh Phúc 🌸</span>
+            <span>💍 <span class="sync-wedding-date">Thứ Tư, Ngày 16 Tháng 12 Năm 2026</span> 💍</span>
+            <span>🥂 <span class="sync-cover-from">Hội Bạn Thân Chúc Mừng</span> 🥂</span>
+            <span>💖 Happy Wedding <span class="sync-groom">Văn Phú</span> &amp; <span class="sync-bride">Quỳnh Như</span> 💖</span>
+            <span>🌸 Trăm Năm Hạnh Phúc 🌸</span>
+            <span>💍 <span class="sync-wedding-date">Thứ Tư, Ngày 16 Tháng 12 Năm 2026</span> 💍</span>
+            <span>🥂 <span class="sync-cover-from">Hội Bạn Thân Chúc Mừng</span> 🥂</span>
+        </div>
+    </div>
+
+    <!-- 6 icon cute bay lơ lửng hai bên viền màn hình -->
+    <div class="fixed inset-0 pointer-events-none z-20 overflow-hidden">
+        <button type="button" onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo pointer-events-auto fixed top-16 left-3 sm:left-8 text-3xl sm:text-4xl animate-float-slow select-none bg-transparent border-0 p-1" style="animation-delay: 0s;" title="Chạm nổ tim!">🧸</button>
+        <button type="button" onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo pointer-events-auto fixed top-20 right-4 sm:right-10 text-3xl sm:text-4xl animate-wiggle select-none bg-transparent border-0 p-1" style="animation-delay: 0.4s;" title="Chạm nổ tim!">🎀</button>
+        <button type="button" onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo pointer-events-auto fixed top-1/2 left-3 sm:left-10 text-2xl sm:text-3xl animate-wiggle select-none bg-transparent border-0 p-1" style="animation-delay: 1.4s;" title="Chạm nổ tim!">💌</button>
+        <button type="button" onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo pointer-events-auto fixed top-1/2 right-3 sm:right-9 text-2xl sm:text-3xl animate-heartbeat select-none bg-transparent border-0 p-1" style="animation-delay: 1.7s;" title="Chạm nổ tim!">💍</button>
+        <button type="button" onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo pointer-events-auto fixed bottom-24 left-4 sm:left-9 text-3xl sm:text-4xl animate-float-slow select-none bg-transparent border-0 p-1" style="animation-delay: 2s;" title="Chạm nổ tim!">🌸</button>
+        <button type="button" onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo pointer-events-auto fixed bottom-28 right-4 sm:right-10 text-3xl sm:text-4xl animate-wiggle select-none bg-transparent border-0 p-1" style="animation-delay: 2.3s;" title="Chạm nổ tim!">💖</button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MÀN HÌNH BÌA MỞ QUÀ (WELCOME OVERLAY)                                 -->
+    <!-- ===================================================================== -->
+    <div id="welcomeOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-gradient-to-br from-[#ffe5ec] via-[#fff9fb] to-[#fff3b0] transition-all duration-700 overflow-y-auto">
+        <!-- Lớp trái tim bay từ dưới lên & 8 icon tim quanh viền -->
+        <div id="welcomeHeartsLayer" class="absolute inset-0 overflow-hidden pointer-events-none z-10">
+            <button type="button" onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo pointer-events-auto absolute top-10 left-[6%] sm:left-[12%] text-3xl sm:text-4xl animate-float-slow select-none bg-transparent border-0 p-1">💖</button>
+            <button type="button" onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo pointer-events-auto absolute top-12 right-[6%] sm:right-[12%] text-3xl sm:text-4xl animate-heartbeat select-none bg-transparent border-0 p-1">💗</button>
+            <button type="button" onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo pointer-events-auto absolute top-[36%] left-[3%] sm:left-[10%] text-2xl sm:text-3xl animate-wiggle select-none bg-transparent border-0 p-1">💕</button>
+            <button type="button" onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo pointer-events-auto absolute top-[34%] right-[3%] sm:right-[10%] text-2xl sm:text-3xl animate-float-slow select-none bg-transparent border-0 p-1">💞</button>
+            <button type="button" onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo pointer-events-auto absolute bottom-[30%] left-[4%] sm:left-[14%] text-2xl sm:text-3xl animate-heartbeat select-none bg-transparent border-0 p-1">🩷</button>
+            <button type="button" onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo pointer-events-auto absolute bottom-[28%] right-[4%] sm:right-[14%] text-2xl sm:text-3xl animate-wiggle select-none bg-transparent border-0 p-1">❤️</button>
+            <button type="button" onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo pointer-events-auto absolute bottom-10 left-[10%] sm:left-[20%] text-3xl sm:text-4xl animate-float-slow select-none bg-transparent border-0 p-1">💓</button>
+            <button type="button" onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo pointer-events-auto absolute bottom-10 right-[10%] sm:right-[20%] text-3xl sm:text-4xl animate-heartbeat select-none bg-transparent border-0 p-1">💖</button>
+        </div>
+
+        <!-- CHỮ LỚN "HỘI BẠN THÂN CHÚC MỪNG" CĂN GIỮA NGAY TRÊN KHUNG THIỆP -->
+        <div class="relative z-20 text-center mb-3 sm:mb-4 px-2 max-w-lg w-full">
+            <h2 class="cover-banner-text font-cute-title text-2xl sm:text-4xl text-[#ff4d6d] leading-snug tracking-wide">
+                🥂 <span class="sync-cover-from">Hội Bạn Thân Chúc Mừng</span> 💖
+            </h2>
+        </div>
+
+        <!-- Khung thiệp bìa chính -->
+        <div onclick="triggerHeartExplosionEffect(event, this)" class="interactive-photo sticker-card max-w-md w-full rounded-3xl p-5 sm:p-7 text-center relative overflow-visible z-20">
+            <span class="orbit-icon-1 text-2xl">💖</span>
+            <span class="orbit-icon-2 text-2xl">💍</span>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ffe5ec] text-[#ff4d6d] font-bold text-xs sm:text-sm mb-3 shadow-sm">
+                <span>💌</span>
+                <span class="sync-cover-badge">THIỆP CHÚC MỪNG ĐÁM CƯỚI</span>
+                <span>💌</span>
+            </div>
+
+            <!-- 1 TẤM ẢNH NGOÀI PHẦN MỞ THIỆP (cover-photo) -->
+            <div class="mx-auto w-full max-w-[300px] mb-4" data-slot="cover-photo">
+                <div class="photo-box relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gradient-to-b from-[#fff0f5] to-[#ffe5ec] border-2 border-[#ffc2d1] shadow-inner flex items-center justify-center">
+                    <svg class="default-svg w-full h-full p-2 animate-chibi-bounce" viewBox="0 0 220 160">
+                        <text x="110" y="32" text-anchor="middle" font-size="22">💖</text>
+                        <text x="45" y="42" text-anchor="middle" font-size="14">✨</text>
+                        <text x="175" y="42" text-anchor="middle" font-size="14">🌸</text>
+                        <g transform="translate(32, 36)">
+                            <rect x="20" y="68" width="44" height="44" rx="14" fill="#3d405b"/>
+                            <polygon points="42,68 32,88 52,88" fill="#ffffff"/>
+                            <polygon points="42,72 38,76 42,80 46,76" fill="#ff4d6d"/>
+                            <circle cx="42" cy="44" r="26" fill="#ffe0bd"/>
+                            <path d="M16,42 C16,18 68,18 68,42 C64,30 52,28 42,30 C30,28 20,32 16,42 Z" fill="#2b2d42"/>
+                            <circle cx="33" cy="46" r="3" fill="#2b2d42"/>
+                            <circle cx="51" cy="46" r="3" fill="#2b2d42"/>
+                            <ellipse cx="27" cy="52" rx="4" ry="2.5" fill="#ff8fab" opacity="0.7"/>
+                            <ellipse cx="57" cy="52" rx="4" ry="2.5" fill="#ff8fab" opacity="0.7"/>
+                            <path d="M37,54 Q42,59 47,54" stroke="#593a3e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        </g>
+                        <g transform="translate(104, 36)">
+                            <path d="M12,38 Q42,10 72,38 L78,96 L6,96 Z" fill="#ffffff" opacity="0.85"/>
+                            <path d="M22,68 L62,68 L70,112 L14,112 Z" fill="#ffffff" stroke="#ffc2d1" stroke-width="2"/>
+                            <circle cx="42" cy="44" r="25" fill="#ffe0bd"/>
+                            <path d="M17,44 C17,18 67,18 67,44 C62,32 50,28 42,30 C32,28 22,32 17,44 Z" fill="#4a3531"/>
+                            <polygon points="34,20 42,12 50,20" fill="#ffd166" stroke="#ffb703" stroke-width="1.5"/>
+                            <circle cx="33" cy="46" r="3" fill="#2b2d42"/>
+                            <circle cx="51" cy="46" r="3" fill="#2b2d42"/>
+                            <ellipse cx="27" cy="52" rx="4.5" ry="2.5" fill="#ff758f" opacity="0.75"/>
+                            <ellipse cx="57" cy="52" rx="4.5" ry="2.5" fill="#ff758f" opacity="0.75"/>
+                            <path d="M37,54 Q42,59 47,54" stroke="#ff4d6d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                    <img class="uploaded-img hidden w-full h-full object-cover object-top" alt="Ảnh bìa thiệp cưới">
+                    <div class="absolute bottom-2 right-2 z-10 flex items-center gap-1.5">
+                        <button type="button" onclick="autoAlignPhoto('cover-photo', event)" class="photo-auto-align-btn hidden px-2.5 py-1 rounded-full bg-[#fff3b0]/95 hover:bg-[#ffd166] text-[#593a3e] text-[11px] font-bold shadow transition cursor-pointer" title="Tự căn chỉnh ảnh vừa khung">
+                            ✨ Tự căn
+                        </button>
+                        <button type="button" onclick="openPhotoPicker('cover-photo', event)" class="px-2.5 py-1 rounded-full bg-white/90 hover:bg-[#ff4d6d] text-[#ff4d6d] hover:text-white text-[11px] font-bold shadow transition cursor-pointer">
+                            📷 Đổi ảnh
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <h1 class="font-cute-title text-2xl sm:text-4xl text-[#ff4d6d] leading-snug mb-1 flex items-center justify-center flex-nowrap whitespace-nowrap gap-1.5 sm:gap-2">
+                <span class="sync-groom">Văn Phú</span>
+                <span class="inline-block text-xl sm:text-2xl animate-heartbeat">❤️</span>
+                <span class="sync-bride">Quỳnh Như</span>
+            </h1>
+
+            <p class="font-cute-hand text-sm sm:text-base text-[#7f555a] font-semibold mb-4">
+                <span class="sync-wedding-date">Thứ Tư, Ngày 16 Tháng 12 Năm 2026</span> 🌸
+            </p>
+
+            <button type="button" onclick="openInvitation(event)" class="btn-candy w-full py-3.5 px-6 rounded-full text-white font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2 cursor-pointer">
+                <span class="sync-open-btn">🎁 Bấm vào đây để mở quà</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- NỘI DUNG BÊN TRONG THIỆP: 1 ẢNH CƯỚI Ở GIỮA → TÊN → LỜI CHÚC → QUÀ    -->
+    <!-- ===================================================================== -->
+    <main class="relative z-10 max-w-2xl mx-auto px-4 pt-16 pb-32 space-y-8">
+
+        <!-- Trạng thái đồng bộ cục bộ / đám mây -->
+        <div id="cloudStatusBanner" class="hidden rounded-2xl px-4 py-2 text-xs sm:text-sm font-bold text-center border-2"></div>
+
+        <!-- KHUNG CHÍNH: 1 ẢNH CƯỚI Ở GIỮA → TÊN CHÚ RỂ & CÔ DÂU → LỜI CHÚC -->
+        <section class="reveal-cute">
+            <div class="sticker-card rounded-3xl p-5 sm:p-8 text-center relative overflow-visible">
+                <span class="orbit-icon-1 text-2xl">💍</span>
+                <span class="orbit-icon-2 text-2xl">💖</span>
+
+                <span class="inline-block px-4 py-1 rounded-full bg-[#d8f3dc] text-[#2d6a4f] font-bold text-xs sm:text-sm mb-4">
+                    ✨ HAPPY WEDDING ✨
+                </span>
+
+                <!-- 1. TẤM ẢNH CƯỚI CHÍNH Ở GIỮA (main-wedding-photo) -->
+                <div class="mx-auto w-full max-w-[420px] mb-5" data-slot="main-wedding-photo">
+                    <div class="photo-box relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-b from-[#fff0f5] to-[#ffe5ec] border-4 border-[#ffc2d1] shadow-lg flex items-center justify-center">
+                        <svg class="default-svg w-full h-full p-4" viewBox="0 0 260 220">
+                            <text x="130" y="34" text-anchor="middle" font-size="26">💞</text>
+                            <text x="48" y="46" text-anchor="middle" font-size="18">🌸</text>
+                            <text x="212" y="46" text-anchor="middle" font-size="18">✨</text>
+                            <g transform="translate(46, 52)">
+                                <rect x="20" y="72" width="48" height="50" rx="16" fill="#3d405b"/>
+                                <polygon points="44,72 33,94 55,94" fill="#ffffff"/>
+                                <polygon points="44,76 40,81 44,86 48,81" fill="#ff4d6d"/>
+                                <circle cx="44" cy="46" r="28" fill="#ffe0bd"/>
+                                <path d="M16,44 C16,18 72,18 72,44 C68,31 55,28 44,30 C32,28 21,32 16,44 Z" fill="#2b2d42"/>
+                                <circle cx="34" cy="48" r="3.2" fill="#2b2d42"/>
+                                <circle cx="54" cy="48" r="3.2" fill="#2b2d42"/>
+                                <ellipse cx="27" cy="55" rx="4.5" ry="2.5" fill="#ff8fab" opacity="0.7"/>
+                                <ellipse cx="61" cy="55" rx="4.5" ry="2.5" fill="#ff8fab" opacity="0.7"/>
+                                <path d="M38,57 Q44,63 50,57" stroke="#593a3e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                            </g>
+                            <g transform="translate(124, 52)">
+                                <path d="M12,40 Q44,10 76,40 L82,106 L6,106 Z" fill="#ffffff" opacity="0.85"/>
+                                <path d="M22,72 L66,72 L75,122 L13,122 Z" fill="#ffffff" stroke="#ffc2d1" stroke-width="2"/>
+                                <circle cx="44" cy="46" r="27" fill="#ffe0bd"/>
+                                <path d="M17,46 C17,18 71,18 71,46 C66,33 53,28 44,30 C34,28 23,33 17,46 Z" fill="#4a3531"/>
+                                <polygon points="35,20 44,11 53,20" fill="#ffd166" stroke="#ffb703" stroke-width="1.5"/>
+                                <circle cx="34" cy="48" r="3.2" fill="#2b2d42"/>
+                                <circle cx="54" cy="48" r="3.2" fill="#2b2d42"/>
+                                <ellipse cx="27" cy="55" rx="4.5" ry="2.6" fill="#ff758f" opacity="0.75"/>
+                                <ellipse cx="61" cy="55" rx="4.5" ry="2.6" fill="#ff758f" opacity="0.75"/>
+                                <path d="M38,57 Q44,63 50,57" stroke="#ff4d6d" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                            </g>
+                            <text x="130" y="206" text-anchor="middle" font-size="13" font-weight="bold" fill="#ff4d6d" font-family="Quicksand">Bấm "📷 Đổi ảnh cưới" để gắn ảnh của hai bạn</text>
+                        </svg>
+                        <img class="uploaded-img hidden w-full h-full object-cover object-top" alt="Ảnh cưới Văn Phú và Quỳnh Như">
+                        <div class="absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1.5">
+                            <button type="button" onclick="autoAlignPhoto('main-wedding-photo', event)" class="photo-auto-align-btn hidden px-2.5 py-1 rounded-full bg-[#fff3b0]/95 hover:bg-[#ffd166] text-[#593a3e] text-xs font-bold shadow transition cursor-pointer" title="Tự căn chỉnh ảnh cưới vừa khung">
+                                ✨ Tự căn chỉnh
+                            </button>
+                            <button type="button" onclick="openPhotoPicker('main-wedding-photo', event)" class="px-3 py-1 rounded-full bg-white/90 hover:bg-[#ff4d6d] text-[#ff4d6d] hover:text-white text-xs font-bold shadow transition cursor-pointer">
+                                📷 Đổi ảnh cưới
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. TÊN CHÚ RỂ & CÔ DÂU NGAY BÊN DƯỚI ẢNH -->
+                <h2 class="font-cute-title text-3xl sm:text-5xl text-[#ff4d6d] mt-2 mb-2 leading-tight flex items-center justify-center flex-nowrap whitespace-nowrap gap-2 sm:gap-3">
+                    <span class="sync-groom">Văn Phú</span>
+                    <span class="inline-block text-2xl sm:text-3xl animate-heartbeat">💕</span>
+                    <span class="sync-bride">Quỳnh Như</span>
+                </h2>
+
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#ffe5ec] via-[#fff3b0] to-[#ffe5ec] border border-[#ffc2d1] text-xs sm:text-sm font-cute-hand font-bold text-[#593a3e] mb-6">
+                    <span>📅</span>
+                    <span class="sync-wedding-date">Thứ Tư, Ngày 16 Tháng 12 Năm 2026</span>
+                </div>
+
+                <!-- 3. KHUNG LỜI CHÚC NGAY BÊN DƯỚI TÊN -->
+                <div id="wishCardContainer" onclick="triggerHeartExplosionEffect(event, this)" class="wish-card-reveal interactive-photo text-left bg-gradient-to-br from-[#fff5f8] to-[#fffdf5] rounded-2xl p-5 sm:p-6 border-2 border-[#ffd6e0] shadow-inner">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b-2 border-dashed border-[#ffc2d1]">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffe5ec] text-[#ff4d6d] font-bold text-xs sm:text-sm">
+                            <span>💌</span>
+                            <span class="sync-wish-title">LỜI CHÚC MỪNG ĐÁM CƯỚI</span>
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff3b0] text-[#593a3e] font-bold text-xs sm:text-sm">
+                            <span>✍️ Từ:</span>
+                            <span class="sync-wish-sender text-[#ff4d6d]">Hội Bạn Thân</span>
+                        </div>
+                    </div>
+
+                    <div id="wishContentContainer" class="sync-wish-content space-y-3.5 font-cute-hand text-base sm:text-lg text-[#593a3e] leading-relaxed font-semibold select-text"></div>
+
+                    <div id="wishFooterContainer" class="wish-footer-reveal mt-4 pt-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold text-[#ff758f]">
+                        <span>🌸 Gửi tặng <span class="sync-groom">Văn Phú</span> &amp; <span class="sync-bride">Quỳnh Như</span></span>
+                        <span>Thân mến, <span class="sync-wish-sender underline">Hội Bạn Thân</span> 💖</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PHẦN MỞ QUÀ BẤT NGỜ (CÓ NÚT MỞ QUÀ LẠI & XEM LẠI BÌA) -->
+        <section class="reveal-cute">
+            <div class="sticker-card rounded-3xl p-6 sm:p-8 text-center relative overflow-visible">
+                <span class="orbit-icon-1 text-2xl">🎁</span>
+                <span class="orbit-icon-2 text-2xl">✨</span>
+
+                <!-- Trạng thái Hộp Quà Đóng -->
+                <div id="giftClosedState">
+                    <span class="inline-block px-4 py-1 rounded-full bg-[#fff3b0] text-[#593a3e] font-bold text-xs sm:text-sm mb-3">
+                        🎀 QUÀ TẶNG BẤT NGỜ 🎀
+                    </span>
+                    <div onclick="openGiftBox(event)" class="my-3 cursor-pointer inline-flex flex-col items-center group" title="Bấm vào hộp quà để mở!">
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-[#ffe5ec] via-[#fff0f5] to-[#fff3b0] border-4 border-[#ffc2d1] shadow-lg flex items-center justify-center text-6xl sm:text-7xl animate-gift-shake group-hover:scale-110 transition">
+                            🎁
+                        </div>
+                    </div>
+                    <h3 class="sync-gift-box-title font-cute-title text-2xl sm:text-3xl text-[#ff4d6d] mt-2 mb-2">
+                        Có một món quà nhỏ dành cho hai bạn!
+                    </h3>
+                    <p class="font-cute-hand text-sm text-[#7f555a] font-semibold mb-5">
+                        Bấm vào hộp quà bên trên hoặc nút bên dưới để mở bất ngờ nhé 💖
+                    </p>
+                    <button type="button" onclick="openGiftBox(event)" class="btn-candy px-7 py-3 rounded-full text-white font-bold text-sm sm:text-base inline-flex items-center gap-2 cursor-pointer">
+                        <span>🎁 Mở hộp quà ngay</span>
+                    </button>
+                </div>
+
+                <!-- Trạng thái Hộp Quà Đã Mở -->
+                <div id="giftOpenedState" class="hidden animate-gift-reveal">
+                    <div class="text-4xl sm:text-5xl mb-2 animate-heartbeat">🎉 💖 🎉</div>
+                    <h3 class="sync-gift-inside-title font-cute-title text-2xl sm:text-3xl text-[#ff4d6d] mb-3">
+                        Món Quà Nhỏ Chúc Phúc Hai Bạn!
+                    </h3>
+
+                    <!-- Ảnh tùy chọn bên trong hộp quà (VD: Ảnh kỷ niệm / QR mừng cưới) -->
+                    <div id="giftPhotoSlot" class="hidden mx-auto max-w-xs mb-4" data-slot="gift-photo">
+                        <div class="photo-box relative rounded-2xl overflow-hidden border-2 border-[#ffc2d1] bg-[#fff5f8] shadow-md">
+                            <img class="uploaded-img hidden w-full h-auto max-h-72 object-contain" alt="Ảnh bên trong hộp quà">
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-[#fff5f8] to-[#fffdf5] border-2 border-[#ffd6e0] rounded-2xl p-4 sm:p-5 mb-5 shadow-inner">
+                        <p class="sync-gift-inside-content font-cute-hand text-base sm:text-lg text-[#593a3e] font-semibold leading-relaxed whitespace-pre-line select-text">Chúc hai bạn sớm có tin vui, nhà luôn rộn rã tiếng cười, vạn sự bình an và nắm tay nhau hạnh phúc đến đầu bạc răng long nhé! 💖✨</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-2.5">
+                        <button type="button" onclick="resetGiftBox(event)" class="px-5 py-2.5 rounded-full bg-[#ffe5ec] hover:bg-[#ff8fab] text-[#ff4d6d] hover:text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Mở quà lại</span>
+                        </button>
+                        <button type="button" onclick="reopenWelcomeOverlay(event)" class="px-5 py-2.5 rounded-full bg-[#fff3b0] hover:bg-[#ffd166] text-[#593a3e] font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 transition cursor-pointer shadow-sm">
+                            <span>💌 Xem lại bìa mở quà</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- NÚT CHỈNH SỬA TOÀN BỘ NỘI DUNG Ở GÓC TRÁI BÊN DƯỚI                    -->
+    <!-- ===================================================================== -->
+    <button id="btnOpenEditor" type="button" onclick="openEditorModal(event)" class="fixed bottom-4 left-4 z-[55] flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-full bg-white/95 hover:bg-[#ff4d6d] text-[#ff4d6d] hover:text-white border-2 border-[#ffc2d1] font-bold text-xs sm:text-sm shadow-xl backdrop-blur-md transition cursor-pointer" title="Chỉnh sửa toàn bộ nội dung & ảnh thiệp">
+        <i class="fa-solid fa-pen-to-square"></i>
+        <span>Chỉnh sửa</span>
+    </button>
+
+    <!-- ===================================================================== -->
+    <!-- THANH ĐIỀU KHIỂN NHẠC, MỞ LẠI BÌA & CUỘN NỔI PHÍA DƯỚI                -->
+    <!-- ===================================================================== -->
+    <div id="floatingControls" class="fixed bottom-4 right-4 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 z-30 flex items-center gap-2 bg-white/95 backdrop-blur-md border-2 border-[#ffc2d1] rounded-full px-3 py-2 shadow-xl">
+        <button id="btnToggleMusic" type="button" onclick="toggleMusic(event)" class="w-10 h-10 rounded-full bg-[#ffe5ec] text-[#ff4d6d] font-bold text-sm flex items-center justify-center hover:bg-[#ff8fab] hover:text-white transition cursor-pointer shadow-sm" title="Bật / Tắt nhạc nền">
+            <i id="musicIcon" class="fa-solid fa-music"></i>
+        </button>
+
+        <button type="button" onclick="reopenWelcomeOverlay(event)" class="w-10 h-10 rounded-full bg-[#fff3b0] text-[#593a3e] font-bold text-base flex items-center justify-center hover:bg-[#ffd166] transition cursor-pointer shadow-sm" title="Xem lại bìa mở quà">
+            🎁
+        </button>
+
+        <button id="btnAutoScroll" type="button" onclick="toggleAutoScroll()" class="btn-candy px-3.5 sm:px-4 py-2 rounded-full text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+            <i class="fa-solid fa-play"></i>
+            <span class="hidden sm:inline">Tự động cuộn</span>
+            <span class="sm:hidden">Cuộn</span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL CHỈNH SỬA TOÀN BỘ NỘI DUNG & TỰ CĂN CHỈNH ẢNH                   -->
+    <!-- ===================================================================== -->
+    <div id="editorModal" class="hidden fixed inset-0 z-[80] bg-black/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto" onclick="closeEditorModal(event)">
+        <div class="bg-white border-4 border-[#ffc2d1] rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+            <!-- Tiêu đề hộp thoại -->
+            <div class="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#ffe5ec] to-[#fff3b0] border-b-2 border-[#ffc2d1]">
+                <div class="flex items-center gap-2 text-[#ff4d6d] font-bold text-base sm:text-lg">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Chỉnh Sửa Toàn Bộ Nội Dung</span>
+                </div>
+                <button type="button" onclick="closeEditorModal(event)" class="w-8 h-8 rounded-full bg-white text-[#593a3e] hover:bg-[#ff4d6d] hover:text-white font-bold flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Form chỉnh sửa -->
+            <form id="contentEditorForm" onsubmit="saveEditorChanges(event)" class="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
+
+                <!-- 1. Chỉnh sửa 2 tấm ảnh + Tự căn chỉnh -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Ảnh bìa -->
+                    <div class="bg-[#fff8fa] border-2 border-[#ffd6e0] rounded-2xl p-3 text-center">
+                        <div class="text-xs font-bold text-[#ff4d6d] mb-2">🖼️ Ảnh bìa (Mở quà)</div>
+                        <div id="previewBoxCover" class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#ffe5ec] border border-[#ffc2d1] mb-2 flex items-center justify-center touch-none select-none cursor-grab active:cursor-grabbing" title="Kéo ảnh để căn góc hoặc bấm Tự căn chỉnh">
+                            <img id="editorPreviewCover" class="hidden w-full h-full object-cover object-top pointer-events-none" alt="Xem trước ảnh bìa">
+                            <span id="editorPreviewCoverEmpty" class="text-xs text-[#7f555a] font-semibold px-2">Chưa gắn ảnh (Dùng Chibi)</span>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-1.5 mb-2">
+                            <button type="button" onclick="openPhotoPicker('cover-photo', event)" class="px-2.5 py-1 rounded-full bg-[#ff4d6d] hover:bg-[#c9184a] text-white text-[11px] font-bold transition cursor-pointer">
+                                📷 Chọn ảnh
+                            </button>
+                            <button type="button" onclick="autoAlignPhoto('cover-photo', event)" class="px-2.5 py-1 rounded-full bg-[#fff3b0] hover:bg-[#ffd166] text-[#593a3e] text-[11px] font-bold transition cursor-pointer" title="Tự động căn chỉnh khuôn mặt & khung hình">
+                                ✨ Tự căn chỉnh
+                            </button>
+                            <button type="button" onclick="clearSlotPhoto('cover-photo', event)" class="px-2 py-1 rounded-full bg-[#ffe5ec] hover:bg-[#ffc2d1] text-[#593a3e] text-[11px] font-bold transition cursor-pointer" title="Về mặc định">
+                                Xóa
+                            </button>
+                        </div>
+                        <select id="editCoverPhotoFit" onchange="previewPhotoDisplayLive()" class="w-full px-2 py-1 rounded-lg border border-[#ffc2d1] bg-white text-[11px] font-bold text-[#593a3e] mb-1.5 cursor-pointer">
+                            <option value="cover">Lấp đầy khung</option>
+                            <option value="contain">Hiện trọn ảnh (không cắt)</option>
+                        </select>
+                        <div id="coverPosControl" class="space-y-1.5 text-[10px] text-[#7f555a] font-bold">
+                            <div>
+                                <div class="flex justify-between mb-0.5">
+                                    <span>Canh trên</span>
+                                    <span id="coverPosValue">15%</span>
+                                    <span>Dưới</span>
+                                </div>
+                                <input id="editCoverPhotoPosY" type="range" min="0" max="100" value="15" oninput="previewPhotoDisplayLive()" class="w-full accent-[#ff4d6d] cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-0.5">
+                                    <span>Canh trái</span>
+                                    <span id="coverPosXValue">50%</span>
+                                    <span>Phải</span>
+                                </div>
+                                <input id="editCoverPhotoPosX" type="range" min="0" max="100" value="50" oninput="previewPhotoDisplayLive()" class="w-full accent-[#ff4d6d] cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-0.5">
+                                    <span>Thu phóng</span>
+                                    <span id="coverZoomValue">100%</span>
+                                    <span>180%</span>
+                                </div>
+                                <input id="editCoverPhotoZoom" type="range" min="100" max="180" value="100" oninput="previewPhotoDisplayLive()" class="w-full accent-[#ff4d6d] cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ảnh cưới chính -->
+                    <div class="bg-[#fff8fa] border-2 border-[#ffd6e0] rounded-2xl p-3 text-center">
+                        <div class="text-xs font-bold text-[#ff4d6d] mb-2">💍 Ảnh cưới (Ở giữa)</div>
+                        <div id="previewBoxMain" class="relative w-full max-w-[200px] mx-auto aspect-square rounded-xl overflow-hidden bg-[#ffe5ec] border border-[#ffc2d1] mb-2 flex items-center justify-center touch-none select-none cursor-grab active:cursor-grabbing" title="Kéo ảnh để căn góc hoặc bấm Tự căn chỉnh">
+                            <img id="editorPreviewMain" class="hidden w-full h-full object-cover object-top pointer-events-none" alt="Xem trước ảnh cưới">
+                            <span id="editorPreviewMainEmpty" class="text-xs text-[#7f555a] font-semibold px-2">Chưa gắn ảnh (Dùng Chibi)</span>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-1.5 mb-2">
+                            <button type="button" onclick="openPhotoPicker('main-wedding-photo', event)" class="px-2.5 py-1 rounded-full bg-[#ff4d6d] hover:bg-[#c9184a] text-white text-[11px] font-bold transition cursor-pointer">
+                                📷 Chọn ảnh
+                            </button>
+                            <button type="button" onclick="autoAlignPhoto('main-wedding-photo', event)" class="px-2.5 py-1 rounded-full bg-[#fff3b0] hover:bg-[#ffd166] text-[#593a3e] text-[11px] font-bold transition cursor-pointer" title="Tự động căn chỉnh khuôn mặt & khung hình">
+                                ✨ Tự căn chỉnh
+                            </button>
+                            <button type="button" onclick="clearSlotPhoto('main-wedding-photo', event)" class="px-2 py-1 rounded-full bg-[#ffe5ec] hover:bg-[#ffc2d1] text-[#593a3e] text-[11px] font-bold transition cursor-pointer" title="Về mặc định">
+                                Xóa
+                            </button>
+                        </div>
+                        <select id="editMainPhotoFit" onchange="previewPhotoDisplayLive()" class="w-full px-2 py-1 rounded-lg border border-[#ffc2d1] bg-white text-[11px] font-bold text-[#593a3e] mb-1.5 cursor-pointer">
+                            <option value="square">Khung vuông cân đối (1:1)</option>
+                            <option value="full">Hiện trọn ảnh gốc (không cắt)</option>
+                            <option value="cover">Khung chữ nhật (4:3)</option>
+                        </select>
+                        <div id="mainPosControl" class="space-y-1.5 text-[10px] text-[#7f555a] font-bold">
+                            <div>
+                                <div class="flex justify-between mb-0.5">
+                                    <span>Canh trên</span>
+                                    <span id="mainPosValue">15%</span>
+                                    <span>Dưới</span>
+                                </div>
+                                <input id="editMainPhotoPosY" type="range" min="0" max="100" value="15" oninput="previewPhotoDisplayLive()" class="w-full accent-[#ff4d6d] cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-0.5">
+                                    <span>Canh trái</span>
+                                    <span id="mainPosXValue">50%</span>
+                                    <span>Phải</span>
+                                </div>
+                                <input id="editMainPhotoPosX" type="range" min="0" max="100" value="50" oninput="previewPhotoDisplayLive()" class="w-full accent-[#ff4d6d] cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-0.5">
+                                    <span>Thu phóng</span>
+                                    <span id="mainZoomValue">100%</span>
+                                    <span>180%</span>
+                                </div>
+                                <input id="editMainPhotoZoom" type="range" min="100" max="180" value="100" oninput="previewPhotoDisplayLive()" class="w-full accent-[#ff4d6d] cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Thông tin cặp đôi & bìa ngoài -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="editGroom" class="block text-xs font-bold text-[#593a3e] mb-1">🤵 Tên Chú Rể</label>
+                        <input id="editGroom" type="text" maxlength="40" class="w-full px-3.5 py-2 rounded-xl border-2 border-[#ffc2d1] text-sm font-semibold focus:outline-none focus:border-[#ff4d6d]">
+                    </div>
+                    <div>
+                        <label for="editBride" class="block text-xs font-bold text-[#593a3e] mb-1">👰 Tên Cô Dâu</label>
+                        <input id="editBride" type="text" maxlength="40" class="w-full px-3.5 py-2 rounded-xl border-2 border-[#ffc2d1] text-sm font-semibold focus:outline-none focus:border-[#ff4d6d]">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="editCoverFrom" class="block text-xs font-bold text-[#593a3e] mb-1">🥂 Chữ Lớn Phía Trên Khung Thiệp (Ngoài bìa)</label>
+                    <input id="editCoverFrom" type="text" maxlength="100" placeholder="VD: Hội Bạn Thân Chúc Mừng" class="w-full px-3.5 py-2 rounded-xl border-2 border-[#ffc2d1] text-sm font-semibold focus:outline-none focus:border-[#ff4d6d]">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="editWeddingDate" class="block text-xs font-bold text-[#593a3e] mb-1">📅 Ngày Cưới</label>
+                        <input id="editWeddingDate" type="text" maxlength="80" class="w-full px-3.5 py-2 rounded-xl border-2 border-[#ffc2d1] text-sm font-semibold focus:outline-none focus:border-[#ff4d6d]">
+                    </div>
+                    <div>
+                        <label for="editCoverBadge" class="block text-xs font-bold text-[#593a3e] mb-1">🏷️ Nhãn Ngoài Bìa</label>
+                        <input id="editCoverBadge" type="text" maxlength="60" class="w-full px-3.5 py-2 rounded-xl border-2 border-[#ffc2d1] text-sm font-semibold focus:outline-none focus:border-[#ff4d6d]">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="editOpenBtn" class="block text-xs font-bold text-[#593a3e] mb-1">🎁 Chữ Nút Mở Quà (Ngoài bìa)</label>
+                    <input id="editOpenBtn" type="text" maxlength="60" class="w-full px-3.5 py-2 rounded-xl border-2 border-[#ffc2d1] text-sm font-semibold focus:outline-none focus:border-[#ff4d6d]">
+                </div>
+
+                <!-- 3. Thông tin Lời chúc -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="editWishTitle" class="block text-xs font-bold text-[#593a3e] mb-1">💌 Tiêu Đề Lời Chúc</label>
+                        <input id="editWishTitle" type="text" maxlength="60" class="w-full px-3.5 py-2 rounded-xl border-2 border-[#ffc2d1] text-sm font-semibold focus:outline-none focus:border-[#ff4d6d]">
+                    </div>
+                    <div>
+                        <label for="editWishSender" class="block text-xs font-bold text-[#593a3e] mb-1">✍️ Người Gửi Lời Chúc</label>
+                        <input id="editWishSender" type="text" maxlength="60" class="w-full px-3.5 py-2 rounded-xl border-2 border-[#ffc2d1] text-sm font-semibold focus:outline-none focus:border-[#ff4d6d]">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="editWishContent" class="block text-xs font-bold text-[#593a3e] mb-1">📝 Nội Dung Lời Chúc</label>
+                    <textarea id="editWishContent" rows="6" maxlength="2500" class="w-full px-3.5 py-2 rounded-xl border-2 border-[#ffc2d1] text-sm font-cute-hand font-semibold focus:outline-none focus:border-[#ff4d6d]"></textarea>
+                </div>
+
+                <!-- 4. Phần Hộp Quà Bất Ngờ -->
+                <div class="bg-[#fff8fa] border-2 border-[#ffd6e0] rounded-2xl p-3.5 space-y-3">
+                    <div class="text-xs font-bold text-[#ff4d6d]">🎁 Chỉnh Sửa Phần Hộp Quà Bất Ngờ</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="editGiftBoxTitle" class="block text-xs font-bold text-[#593a3e] mb-1">Tiêu đề khi hộp quà đóng</label>
+                            <input id="editGiftBoxTitle" type="text" maxlength="80" class="w-full px-3 py-2 rounded-xl border-2 border-[#ffc2d1] bg-white text-sm font-semibold focus:outline-none focus:border-[#ff4d6d]">
+                        </div>
+                        <div>
+                            <label for="editGiftInsideTitle" class="block text-xs font-bold text-[#593a3e] mb-1">Tiêu đề khi mở quà</label>
+                            <input id="editGiftInsideTitle" type="text" maxlength="80" class="w-full px-3 py-2 rounded-xl border-2 border-[#ffc2d1] bg-white text-sm font-semibold focus:outline-none focus:border-[#ff4d6d]">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="editGiftInsideContent" class="block text-xs font-bold text-[#593a3e] mb-1">Nội dung bên trong hộp quà</label>
+                        <textarea id="editGiftInsideContent" rows="3" maxlength="600" class="w-full px-3 py-2 rounded-xl border-2 border-[#ffc2d1] bg-white text-sm font-cute-hand font-semibold focus:outline-none focus:border-[#ff4d6d]"></textarea>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                        <span id="editorGiftPhotoStatus" class="text-xs font-semibold text-[#7f555a]">Ảnh/QR trong hộp quà: Chưa gắn</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="openPhotoPicker('gift-photo', event)" class="px-3 py-1 rounded-full bg-[#ff4d6d] hover:bg-[#c9184a] text-white text-xs font-bold transition cursor-pointer">
+                                📷 Gắn ảnh quà
+                            </button>
+                            <button type="button" onclick="clearSlotPhoto('gift-photo', event)" class="px-2.5 py-1 rounded-full bg-[#ffe5ec] hover:bg-[#ffc2d1] text-[#593a3e] text-xs font-bold transition cursor-pointer">
+                                Xóa ảnh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nút hành động -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t-2 border-dashed border-[#ffc2d1]">
+                    <button id="btnResetDefault" type="button" onclick="resetDefaultContent(event)" class="px-4 py-2 rounded-full bg-[#ffe5ec] hover:bg-[#ffc2d1] text-[#593a3e] font-bold text-xs sm:text-sm transition cursor-pointer">
+                        ↺ Khôi phục mặc định
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="closeEditorModal(event)" class="px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 text-[#593a3e] font-bold text-xs sm:text-sm transition cursor-pointer">
+                            Đóng
+                        </button>
+                        <button type="submit" class="btn-candy px-5 py-2 rounded-full text-white font-bold text-xs sm:text-sm cursor-pointer">
+                            💾 Lưu thay đổi
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Thông báo Toast phía trên màn hình -->
+    <div id="toastMessage" class="fixed top-12 left-1/2 -translate-x-1/2 z-[90] px-5 py-2.5 rounded-full bg-[#593a3e] text-white text-xs sm:text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 max-w-[92vw] text-center"></div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: CHỈNH SỬA, TỰ CĂN ẢNH, MỞ QUÀ, LƯU TRỮ, NHẠC & HIỆU ỨNG   -->
+    <!-- ===================================================================== -->
+    <script>
+        /* ===================================================================
+         * 1. CẤU HÌNH SUPABASE & LƯU TRỮ DỰ PHÒNG CỤC BỘ (LOCALSTORAGE)
+         * =================================================================== */
+        const SUPABASE_URL = 'https://szibqcsplmcydkyfojiz.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_Gf9l1IjyBPHh-U3vBnwuFw_34cXOmyn';
+        const STORAGE_BUCKET = 'wedding-photos';
+
+        const LOCAL_CONTENT_KEY = 'wedding_v7_content_config';
+        const LOCAL_PHOTOS_KEY = 'wedding_v7_local_photos';
+
+        let supabaseClient = null;
+        let isCloudAvailable = false;
+        const isSupabaseConfigured = Boolean(
+            SUPABASE_URL &&
+            SUPABASE_ANON_KEY &&
+            SUPABASE_ANON_KEY !== 'DAN_KHOA_API_CUA_BAN_VAO_DAY'
+        );
+
+        if (isSupabaseConfigured && window.supabase) {
+            try {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+                isCloudAvailable = true;
+            } catch {
+                supabaseClient = null;
+                isCloudAvailable = false;
+            }
+        }
+
+        const OLD_SHORT_WISH = 'Chúc mừng hạnh phúc hai bạn nhé! ❤️ Chúc Văn Phú & Quỳnh Như trăm năm hạnh phúc, luôn yêu thương, thấu hiểu và đồng hành cùng nhau trên chặng đường phía trước thật rực rỡ nhé! 🌸💖';
+
+        const DEFAULT_CONTENT = {
+            groom: 'Văn Phú',
+            bride: 'Quỳnh Như',
+            coverFrom: 'Hội Bạn Thân Chúc Mừng',
+            weddingDate: 'Thứ Tư, Ngày 16 Tháng 12 Năm 2026',
+            coverBadge: 'THIỆP CHÚC MỪNG ĐÁM CƯỚI',
+            openBtn: '🎁 Bấm vào đây để mở quà',
+            wishTitle: 'LỜI CHÚC MỪNG ĐÁM CƯỚI',
+            wishSender: 'Hội Bạn Thân',
+            wishContent: 'Chúc mừng hạnh phúc đôi uyên ương Văn Phú & Quỳnh Như nhé! ❤️🎉\n\nThật vui và xúc động khi cuối cùng cũng được chứng kiến hai bạn chính thức nắm tay nhau bước sang một chương mới thật rực rỡ của cuộc đời. Chặng đường yêu thương vừa qua đã có biết bao kỷ niệm đẹp, và từ hôm nay, hai bạn đã trở thành mái ấm, là điểm tựa vững chắc nhất của nhau.\n\nHội bạn thân chúc Văn Phú và Quỳnh Như trăm năm hạnh phúc, lúc nào cũng giữ trọn sự ngọt ngào, yêu thương và dịu dàng như thuở ban đầu. Mong rằng dù mai này cuộc sống có bận rộn hay gặp đôi chút thử thách, hai bạn vẫn luôn biết lắng nghe, thấu hiểu, sẻ chia và cùng nhau vượt qua mọi điều. Chúc tổ ấm nhỏ của hai bạn luôn đầy ắp tiếng cười, bình an, sung túc và sớm đón thêm những thiên thần nhỏ thật đáng yêu nha!\n\nHappy Wedding! Mãi hạnh phúc bên nhau nhé hai bạn thân yêu! 🌸💍🥂💖',
+            giftBoxTitle: 'Có một món quà nhỏ dành cho hai bạn!',
+            giftInsideTitle: 'Món Quà Nhỏ Chúc Phúc Hai Bạn!',
+            giftInsideContent: 'Chúc hai bạn sớm có tin vui, nhà luôn rộn rã tiếng cười, vạn sự bình an và nắm tay nhau hạnh phúc đến đầu bạc răng long nhé! 💖✨',
+            coverPhotoFit: 'cover',
+            coverPhotoPosX: 50,
+            coverPhotoPosY: 15,
+            coverPhotoZoom: 100,
+            mainPhotoFit: 'square',
+            mainPhotoFitCustomized: false,
+            mainPhotoPosX: 50,
+            mainPhotoPosY: 15,
+            mainPhotoZoom: 100
+        };
+
+        let currentContent = { ...DEFAULT_CONTENT };
+        const slotImageUrlMap = {
+            'cover-photo': '',
+            'main-wedding-photo': '',
+            'gift-photo': ''
+        };
+
+        function clampNumber(val, min, max, fallback) {
+            const n = Number(val);
+            if (!Number.isFinite(n)) return fallback;
+            return Math.min(max, Math.max(min, n));
+        }
+
+        function activateLocalFallbackMode(message) {
+            isCloudAvailable = false;
+            const banner = document.getElementById('cloudStatusBanner');
+            if (banner && message) {
+                banner.className = 'rounded-2xl px-4 py-2 text-xs sm:text-sm font-bold text-center border-2 bg-[#fff3b0] border-[#ffd166] text-[#593a3e]';
+                banner.textContent = message;
+            }
+        }
+
+        function readLocalJSON(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function writeLocalJSON(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch {
+                // Bỏ qua nếu bộ nhớ cục bộ bị đầy hoặc bị hạn chế
+            }
+        }
+
+        function saveLocalPhoto(slotKey, imageUrl) {
+            const photos = readLocalJSON(LOCAL_PHOTOS_KEY, {});
+            photos[slotKey] = imageUrl || '';
+            writeLocalJSON(LOCAL_PHOTOS_KEY, photos);
+        }
+
+        /* ===================================================================
+         * 2. ĐỒNG BỘ NỘI DUNG & HIỂN THỊ ẢNH (CANH VỊ TRÍ / THU PHÓNG)
+         * =================================================================== */
+        function applyContentToDOM(cfg) {
+            currentContent = { ...DEFAULT_CONTENT, ...(cfg || {}) };
+
+            document.querySelectorAll('.sync-groom').forEach((el) => { el.textContent = currentContent.groom; });
+            document.querySelectorAll('.sync-bride').forEach((el) => { el.textContent = currentContent.bride; });
+            document.querySelectorAll('.sync-cover-from').forEach((el) => { el.textContent = currentContent.coverFrom; });
+            document.querySelectorAll('.sync-wedding-date').forEach((el) => { el.textContent = currentContent.weddingDate; });
+            document.querySelectorAll('.sync-cover-badge').forEach((el) => { el.textContent = currentContent.coverBadge; });
+            document.querySelectorAll('.sync-open-btn').forEach((el) => { el.textContent = currentContent.openBtn; });
+            document.querySelectorAll('.sync-wish-title').forEach((el) => { el.textContent = currentContent.wishTitle; });
+            document.querySelectorAll('.sync-wish-sender').forEach((el) => { el.textContent = currentContent.wishSender; });
+            renderWishParagraphs(currentContent.wishContent);
+            document.querySelectorAll('.sync-gift-box-title').forEach((el) => { el.textContent = currentContent.giftBoxTitle; });
+            document.querySelectorAll('.sync-gift-inside-title').forEach((el) => { el.textContent = currentContent.giftInsideTitle; });
+            document.querySelectorAll('.sync-gift-inside-content').forEach((el) => { el.textContent = currentContent.giftInsideContent; });
+
+            document.title = `Thiệp Chúc Mừng Đám Cưới - ${currentContent.groom} & ${currentContent.bride}`;
+            applyPhotoDisplaySettings(currentContent);
+        }
+
+        function applyPhotoDisplaySettings(overrideConfig) {
+            const cfg = overrideConfig || currentContent;
+            const coverFit = cfg.coverPhotoFit || 'cover';
+            const coverPosX = clampNumber(cfg.coverPhotoPosX, 0, 100, 50);
+            const coverPosY = clampNumber(cfg.coverPhotoPosY, 0, 100, 15);
+            const coverZoom = clampNumber(cfg.coverPhotoZoom, 100, 180, 100);
+            const mainFit = cfg.mainPhotoFit || 'square';
+            const mainPosX = clampNumber(cfg.mainPhotoPosX, 0, 100, 50);
+            const mainPosY = clampNumber(cfg.mainPhotoPosY, 0, 100, 15);
+            const mainZoom = clampNumber(cfg.mainPhotoZoom, 100, 180, 100);
+
+            // 1. Áp dụng cho ảnh bìa (cover-photo)
+            const coverImg = document.querySelector('[data-slot="cover-photo"] .uploaded-img');
+            if (coverImg) {
+                coverImg.classList.remove('object-cover', 'object-contain', 'object-top');
+                if (coverFit === 'contain') {
+                    coverImg.classList.add('object-contain');
+                    coverImg.style.objectPosition = '50% 50%';
+                    coverImg.style.transform = 'scale(1)';
+                    coverImg.style.transformOrigin = '50% 50%';
+                } else {
+                    coverImg.classList.add('object-cover');
+                    coverImg.style.objectPosition = `${coverPosX}% ${coverPosY}%`;
+                    coverImg.style.transformOrigin = `${coverPosX}% ${coverPosY}%`;
+                    coverImg.style.transform = `scale(${(coverZoom / 100).toFixed(2)})`;
+                }
+            }
+
+            // 2. Áp dụng cho ảnh cưới chính (main-wedding-photo)
+            const mainBox = document.querySelector('[data-slot="main-wedding-photo"] .photo-box');
+            const mainImg = document.querySelector('[data-slot="main-wedding-photo"] .uploaded-img');
+            const hasMainImg = Boolean(slotImageUrlMap['main-wedding-photo']);
+            if (mainBox && mainImg) {
+                mainImg.classList.remove('object-cover', 'object-contain', 'object-top', 'h-full', 'h-auto', 'max-h-[680px]');
+                mainBox.classList.remove('aspect-square', 'aspect-[4/5]', 'sm:aspect-[4/3]');
+                if (hasMainImg && mainFit === 'full') {
+                    mainImg.classList.add('h-auto', 'max-h-[680px]', 'object-contain');
+                    mainImg.style.objectPosition = '50% 50%';
+                    mainImg.style.transform = 'scale(1)';
+                    mainImg.style.transformOrigin = '50% 50%';
+                } else if (mainFit === 'cover') {
+                    mainBox.classList.add('aspect-[4/5]', 'sm:aspect-[4/3]');
+                    mainImg.classList.add('h-full', 'object-cover');
+                    mainImg.style.objectPosition = `${mainPosX}% ${mainPosY}%`;
+                    mainImg.style.transformOrigin = `${mainPosX}% ${mainPosY}%`;
+                    mainImg.style.transform = `scale(${(mainZoom / 100).toFixed(2)})`;
+                } else {
+                    mainBox.classList.add('aspect-square');
+                    mainImg.classList.add('h-full', 'object-cover');
+                    mainImg.style.objectPosition = `${mainPosX}% ${mainPosY}%`;
+                    mainImg.style.transformOrigin = `${mainPosX}% ${mainPosY}%`;
+                    mainImg.style.transform = `scale(${(mainZoom / 100).toFixed(2)})`;
+                }
+            }
+
+            // 3. Đồng bộ khung xem trước trong hộp thoại Chỉnh sửa
+            const previewCover = document.getElementById('editorPreviewCover');
+            if (previewCover) {
+                previewCover.classList.remove('object-cover', 'object-contain', 'object-top');
+                if (coverFit === 'contain') {
+                    previewCover.classList.add('object-contain');
+                    previewCover.style.objectPosition = '50% 50%';
+                    previewCover.style.transform = 'scale(1)';
+                    previewCover.style.transformOrigin = '50% 50%';
+                } else {
+                    previewCover.classList.add('object-cover');
+                    previewCover.style.objectPosition = `${coverPosX}% ${coverPosY}%`;
+                    previewCover.style.transformOrigin = `${coverPosX}% ${coverPosY}%`;
+                    previewCover.style.transform = `scale(${(coverZoom / 100).toFixed(2)})`;
+                }
+            }
+
+            const previewBoxMain = document.getElementById('previewBoxMain');
+            const previewMain = document.getElementById('editorPreviewMain');
+            if (previewBoxMain) {
+                previewBoxMain.classList.remove('aspect-square', 'aspect-[4/3]');
+                previewBoxMain.classList.add(mainFit === 'cover' ? 'aspect-[4/3]' : 'aspect-square');
+            }
+            if (previewMain) {
+                previewMain.classList.remove('object-cover', 'object-contain', 'object-top');
+                if (mainFit === 'full') {
+                    previewMain.classList.add('object-contain');
+                    previewMain.style.objectPosition = '50% 50%';
+                    previewMain.style.transform = 'scale(1)';
+                    previewMain.style.transformOrigin = '50% 50%';
+                } else {
+                    previewMain.classList.add('object-cover');
+                    previewMain.style.objectPosition = `${mainPosX}% ${mainPosY}%`;
+                    previewMain.style.transformOrigin = `${mainPosX}% ${mainPosY}%`;
+                    previewMain.style.transform = `scale(${(mainZoom / 100).toFixed(2)})`;
+                }
+            }
+
+            const coverPosControl = document.getElementById('coverPosControl');
+            const mainPosControl = document.getElementById('mainPosControl');
+            const coverPosValue = document.getElementById('coverPosValue');
+            const coverPosXValue = document.getElementById('coverPosXValue');
+            const coverZoomValue = document.getElementById('coverZoomValue');
+            const mainPosValue = document.getElementById('mainPosValue');
+            const mainPosXValue = document.getElementById('mainPosXValue');
+            const mainZoomValue = document.getElementById('mainZoomValue');
+
+            if (coverPosControl) coverPosControl.classList.toggle('hidden', coverFit === 'contain');
+            if (mainPosControl) mainPosControl.classList.toggle('hidden', mainFit === 'full');
+            if (coverPosValue) coverPosValue.textContent = `${coverPosY}%`;
+            if (coverPosXValue) coverPosXValue.textContent = `${coverPosX}%`;
+            if (coverZoomValue) coverZoomValue.textContent = `${coverZoom}%`;
+            if (mainPosValue) mainPosValue.textContent = `${mainPosY}%`;
+            if (mainPosXValue) mainPosXValue.textContent = `${mainPosX}%`;
+            if (mainZoomValue) mainZoomValue.textContent = `${mainZoom}%`;
+        }
+
+        function previewPhotoDisplayLive() {
+            const coverFitEl = document.getElementById('editCoverPhotoFit');
+            const coverXEl = document.getElementById('editCoverPhotoPosX');
+            const coverYEl = document.getElementById('editCoverPhotoPosY');
+            const coverZoomEl = document.getElementById('editCoverPhotoZoom');
+            const mainFitEl = document.getElementById('editMainPhotoFit');
+            const mainXEl = document.getElementById('editMainPhotoPosX');
+            const mainYEl = document.getElementById('editMainPhotoPosY');
+            const mainZoomEl = document.getElementById('editMainPhotoZoom');
+
+            applyPhotoDisplaySettings({
+                coverPhotoFit: coverFitEl ? coverFitEl.value : currentContent.coverPhotoFit,
+                coverPhotoPosX: clampNumber(coverXEl ? coverXEl.value : currentContent.coverPhotoPosX, 0, 100, 50),
+                coverPhotoPosY: clampNumber(coverYEl ? coverYEl.value : currentContent.coverPhotoPosY, 0, 100, 15),
+                coverPhotoZoom: clampNumber(coverZoomEl ? coverZoomEl.value : currentContent.coverPhotoZoom, 100, 180, 100),
+                mainPhotoFit: mainFitEl ? mainFitEl.value : currentContent.mainPhotoFit,
+                mainPhotoPosX: clampNumber(mainXEl ? mainXEl.value : currentContent.mainPhotoPosX, 0, 100, 50),
+                mainPhotoPosY: clampNumber(mainYEl ? mainYEl.value : currentContent.mainPhotoPosY, 0, 100, 15),
+                mainPhotoZoom: clampNumber(mainZoomEl ? mainZoomEl.value : currentContent.mainPhotoZoom, 100, 180, 100)
+            });
+        }
+
+        async function persistContentConfig(updated) {
+            applyContentToDOM(updated);
+            writeLocalJSON(LOCAL_CONTENT_KEY, currentContent);
+
+            if (supabaseClient && isCloudAvailable) {
+                try {
+                    const { error } = await supabaseClient
+                        .from('wedding_photos')
+                        .upsert({
+                            slot_key: 'card-content-config',
+                            image_url: '',
+                            caption: JSON.stringify(currentContent),
+                            updated_at: new Date().toISOString()
+                        }, { onConflict: 'slot_key' });
+                    if (!error) return true;
+                } catch {
+                    activateLocalFallbackMode();
+                }
+            }
+            return false;
+        }
+
+        /* ===================================================================
+         * 3. CHỨC NĂNG TỰ CĂN CHỈNH ẢNH THÔNG MINH & KÉO THẢ TRÊN XEM TRƯỚC
+         * =================================================================== */
+        function analyzeImageSmartFocus(imgEl) {
+            const natW = imgEl ? imgEl.naturalWidth : 0;
+            const natH = imgEl ? imgEl.naturalHeight : 0;
+            if (!natW || !natH) {
+                return { posX: 50, posY: 15, zoom: 100, ratio: 1 };
+            }
+
+            const ratio = natW / natH;
+            const fallbackPosX = 50;
+            const fallbackPosY = ratio < 0.85 ? 12 : (ratio < 1.15 ? 18 : 28);
+
+            try {
+                const sampleMax = 120;
+                const scale = Math.min(1, sampleMax / Math.max(natW, natH));
+                const sw = Math.max(16, Math.round(natW * scale));
+                const sh = Math.max(16, Math.round(natH * scale));
+
+                const offCanvas = document.createElement('canvas');
+                offCanvas.width = sw;
+                offCanvas.height = sh;
+                const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+                offCtx.drawImage(imgEl, 0, 0, sw, sh);
+
+                const { data } = offCtx.getImageData(0, 0, sw, sh);
+                const upperLimit = Math.floor(sh * 0.72);
+
+                let skinWeightSum = 0;
+                let skinXSum = 0;
+                let skinYSum = 0;
+                let highestSkinY = sh;
+
+                let edgeWeightSum = 0;
+                let edgeXSum = 0;
+                let edgeYSum = 0;
+
+                for (let y = 1; y < sh - 1; y++) {
+                    for (let x = 1; x < sw - 1; x++) {
+                        const idx = (y * sw + x) * 4;
+                        const r = data[idx];
+                        const g = data[idx + 1];
+                        const b = data[idx + 2];
+
+                        if (y < upperLimit) {
+                            const maxC = Math.max(r, g, b);
+                            const minC = Math.min(r, g, b);
+                            const isSkin = (
+                                r > 95 && g > 40 && b > 20 &&
+                                (maxC - minC) > 15 &&
+                                Math.abs(r - g) > 12 &&
+                                r > g && r > b
+                            );
+                            if (isSkin) {
+                                const centerBias = 1.2 - Math.abs((x / sw) - 0.5);
+                                const upperBias = 1.3 - (y / sh);
+                                const w = centerBias * upperBias;
+                                skinWeightSum += w;
+                                skinXSum += x * w;
+                                skinYSum += y * w;
+                                if (y < highestSkinY) highestSkinY = y;
+                            }
+                        }
+
+                        const idxL = (y * sw + (x - 1)) * 4;
+                        const idxR = (y * sw + (x + 1)) * 4;
+                        const idxU = ((y - 1) * sw + x) * 4;
+                        const idxD = ((y + 1) * sw + x) * 4;
+                        const lumL = (data[idxL] + data[idxL + 1] + data[idxL + 2]) / 3;
+                        const lumR = (data[idxR] + data[idxR + 1] + data[idxR + 2]) / 3;
+                        const lumU = (data[idxU] + data[idxU + 1] + data[idxU + 2]) / 3;
+                        const lumD = (data[idxD] + data[idxD + 1] + data[idxD + 2]) / 3;
+                        const grad = Math.abs(lumR - lumL) + Math.abs(lumD - lumU);
+
+                        if (grad > 28) {
+                            const ew = grad * (y < upperLimit ? 1.4 : 0.6);
+                            edgeWeightSum += ew;
+                            edgeXSum += x * ew;
+                            edgeYSum += y * ew;
+                        }
+                    }
+                }
+
+                if (skinWeightSum > sw * sh * 0.012) {
+                    const avgX = (skinXSum / skinWeightSum) / sw;
+                    const avgY = (skinYSum / skinWeightSum) / sh;
+                    const topHeadY = Math.max(0, (highestSkinY / sh) - 0.08);
+                    const smartPosX = Math.round(Math.min(82, Math.max(18, avgX * 100)));
+                    const smartPosY = Math.round(Math.min(45, Math.max(0, (topHeadY * 0.55 + avgY * 0.45) * 100)));
+                    return { posX: smartPosX, posY: smartPosY, zoom: 100, ratio };
+                }
+
+                if (edgeWeightSum > 0) {
+                    const avgEX = (edgeXSum / edgeWeightSum) / sw;
+                    const avgEY = (edgeYSum / edgeWeightSum) / sh;
+                    const smartPosX = Math.round(Math.min(80, Math.max(20, avgEX * 100)));
+                    const smartPosY = Math.round(Math.min(45, Math.max(5, avgEY * 70)));
+                    return { posX: smartPosX, posY: smartPosY, zoom: 100, ratio };
+                }
+            } catch {
+                // Nếu ảnh khác tên miền không đọc được pixel thì dùng tỷ lệ chuẩn
+            }
+
+            return { posX: fallbackPosX, posY: fallbackPosY, zoom: 100, ratio };
+        }
+
+        async function autoAlignPhoto(slotKey, event, isSilent = false) {
+            if (event) event.stopPropagation();
+
+            const card = document.querySelector(`[data-slot="${slotKey}"]`);
+            const imgEl = card ? card.querySelector('.uploaded-img') : null;
+            if (!slotImageUrlMap[slotKey] || !imgEl) {
+                if (!isSilent) showToast('📷 Hãy gắn ảnh trước rồi bấm Tự căn chỉnh nhé!');
+                return;
+            }
+
+            if (!imgEl.complete || imgEl.naturalWidth === 0) {
+                await new Promise((resolve) => {
+                    imgEl.addEventListener('load', resolve, { once: true });
+                    imgEl.addEventListener('error', resolve, { once: true });
+                    setTimeout(resolve, 1500);
+                });
+            }
+
+            const result = analyzeImageSmartFocus(imgEl);
+            const updated = { ...currentContent };
+
+            if (slotKey === 'cover-photo') {
+                updated.coverPhotoFit = (result.ratio < 0.55 || result.ratio > 2.3) ? 'contain' : 'cover';
+                updated.coverPhotoPosX = result.posX;
+                updated.coverPhotoPosY = result.posY;
+                updated.coverPhotoZoom = 100;
+
+                const fitEl = document.getElementById('editCoverPhotoFit');
+                const xEl = document.getElementById('editCoverPhotoPosX');
+                const yEl = document.getElementById('editCoverPhotoPosY');
+                const zEl = document.getElementById('editCoverPhotoZoom');
+                if (fitEl) fitEl.value = updated.coverPhotoFit;
+                if (xEl) xEl.value = updated.coverPhotoPosX;
+                if (yEl) yEl.value = updated.coverPhotoPosY;
+                if (zEl) zEl.value = updated.coverPhotoZoom;
+            } else if (slotKey === 'main-wedding-photo') {
+                const editorModal = document.getElementById('editorModal');
+                const mainFitEl = document.getElementById('editMainPhotoFit');
+                const modalOpen = Boolean(editorModal && !editorModal.classList.contains('hidden'));
+                updated.mainPhotoFit = (modalOpen && mainFitEl && mainFitEl.value === 'cover') ? 'cover' : 'square';
+                updated.mainPhotoPosX = result.posX;
+                updated.mainPhotoPosY = result.posY;
+                updated.mainPhotoZoom = 100;
+
+                const xEl = document.getElementById('editMainPhotoPosX');
+                const yEl = document.getElementById('editMainPhotoPosY');
+                const zEl = document.getElementById('editMainPhotoZoom');
+                if (mainFitEl) mainFitEl.value = updated.mainPhotoFit;
+                if (xEl) xEl.value = updated.mainPhotoPosX;
+                if (yEl) yEl.value = updated.mainPhotoPosY;
+                if (zEl) zEl.value = updated.mainPhotoZoom;
+            }
+
+            await persistContentConfig(updated);
+
+            if (!isSilent) {
+                triggerHeartExplosionEffect(null, card);
+                const label = slotKey === 'cover-photo' ? 'ảnh bìa' : 'ảnh cưới';
+                showToast(`✨ Đã tự căn chỉnh ${label} vừa khung hoàn hảo!`);
+            }
+        }
+
+        function initPreviewDragHandlers() {
+            const bindDrag = (boxId, fitId, xId, yId) => {
+                const box = document.getElementById(boxId);
+                if (!box) return;
+                let isDragging = false;
+                let startX = 0;
+                let startY = 0;
+                let initPosX = 50;
+                let initPosY = 15;
+
+                const onStart = (clientX, clientY) => {
+                    const fitEl = document.getElementById(fitId);
+                    if (!fitEl || fitEl.value === 'contain' || fitEl.value === 'full') return;
+                    isDragging = true;
+                    startX = clientX;
+                    startY = clientY;
+                    initPosX = clampNumber(document.getElementById(xId).value, 0, 100, 50);
+                    initPosY = clampNumber(document.getElementById(yId).value, 0, 100, 15);
+                };
+
+                const onMove = (clientX, clientY) => {
+                    if (!isDragging) return;
+                    const rect = box.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const dx = ((clientX - startX) / rect.width) * 100;
+                    const dy = ((clientY - startY) / rect.height) * 100;
+                    document.getElementById(xId).value = Math.round(Math.min(100, Math.max(0, initPosX - dx)));
+                    document.getElementById(yId).value = Math.round(Math.min(100, Math.max(0, initPosY - dy)));
+                    previewPhotoDisplayLive();
+                };
+
+                const onEnd = () => { isDragging = false; };
+
+                box.addEventListener('mousedown', (e) => { e.preventDefault(); onStart(e.clientX, e.clientY); });
+                window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+                window.addEventListener('mouseup', onEnd);
+
+                box.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY);
+                }, { passive: true });
+                box.addEventListener('touchmove', (e) => {
+                    if (isDragging && e.touches.length === 1) {
+                        e.preventDefault();
+                        onMove(e.touches[0].clientX, e.touches[0].clientY);
+                    }
+                }, { passive: false });
+                box.addEventListener('touchend', onEnd);
+            };
+
+            bindDrag('previewBoxCover', 'editCoverPhotoFit', 'editCoverPhotoPosX', 'editCoverPhotoPosY');
+            bindDrag('previewBoxMain', 'editMainPhotoFit', 'editMainPhotoPosX', 'editMainPhotoPosY');
+        }
+
+        /* ===================================================================
+         * 4. HỘP THOẠI CHỈNH SỬA TOÀN BỘ NỘI DUNG
+         * =================================================================== */
+        let resetConfirmArmed = false;
+        let resetConfirmTimer = null;
+
+        function updateEditorPhotoPreviews() {
+            const coverImg = document.getElementById('editorPreviewCover');
+            const coverEmpty = document.getElementById('editorPreviewCoverEmpty');
+            const coverUrl = slotImageUrlMap['cover-photo'];
+            if (coverImg && coverEmpty) {
+                if (coverUrl) {
+                    coverImg.src = coverUrl;
+                    coverImg.classList.remove('hidden');
+                    coverEmpty.classList.add('hidden');
+                } else {
+                    coverImg.removeAttribute('src');
+                    coverImg.classList.add('hidden');
+                    coverEmpty.classList.remove('hidden');
+                }
+            }
+
+            const mainImg = document.getElementById('editorPreviewMain');
+            const mainEmpty = document.getElementById('editorPreviewMainEmpty');
+            const mainUrl = slotImageUrlMap['main-wedding-photo'];
+            if (mainImg && mainEmpty) {
+                if (mainUrl) {
+                    mainImg.src = mainUrl;
+                    mainImg.classList.remove('hidden');
+                    mainEmpty.classList.add('hidden');
+                } else {
+                    mainImg.removeAttribute('src');
+                    mainImg.classList.add('hidden');
+                    mainEmpty.classList.remove('hidden');
+                }
+            }
+
+            const giftStatus = document.getElementById('editorGiftPhotoStatus');
+            if (giftStatus) {
+                giftStatus.textContent = slotImageUrlMap['gift-photo']
+                    ? 'Ảnh/QR trong hộp quà: Đã gắn ✅'
+                    : 'Ảnh/QR trong hộp quà: Chưa gắn';
+            }
+        }
+
+        function openEditorModal(event) {
+            if (event) event.stopPropagation();
+            if (isAutoScrolling) toggleAutoScroll(false);
+
+            document.getElementById('editGroom').value = currentContent.groom;
+            document.getElementById('editBride').value = currentContent.bride;
+            document.getElementById('editCoverFrom').value = currentContent.coverFrom;
+            document.getElementById('editWeddingDate').value = currentContent.weddingDate;
+            document.getElementById('editCoverBadge').value = currentContent.coverBadge;
+            document.getElementById('editOpenBtn').value = currentContent.openBtn;
+            document.getElementById('editWishTitle').value = currentContent.wishTitle;
+            document.getElementById('editWishSender').value = currentContent.wishSender;
+            document.getElementById('editWishContent').value = currentContent.wishContent;
+            document.getElementById('editGiftBoxTitle').value = currentContent.giftBoxTitle;
+            document.getElementById('editGiftInsideTitle').value = currentContent.giftInsideTitle;
+            document.getElementById('editGiftInsideContent').value = currentContent.giftInsideContent;
+
+            document.getElementById('editCoverPhotoFit').value = currentContent.coverPhotoFit || 'cover';
+            document.getElementById('editCoverPhotoPosX').value = clampNumber(currentContent.coverPhotoPosX, 0, 100, 50);
+            document.getElementById('editCoverPhotoPosY').value = clampNumber(currentContent.coverPhotoPosY, 0, 100, 15);
+            document.getElementById('editCoverPhotoZoom').value = clampNumber(currentContent.coverPhotoZoom, 100, 180, 100);
+            document.getElementById('editMainPhotoFit').value = currentContent.mainPhotoFit || 'square';
+            document.getElementById('editMainPhotoPosX').value = clampNumber(currentContent.mainPhotoPosX, 0, 100, 50);
+            document.getElementById('editMainPhotoPosY').value = clampNumber(currentContent.mainPhotoPosY, 0, 100, 15);
+            document.getElementById('editMainPhotoZoom').value = clampNumber(currentContent.mainPhotoZoom, 100, 180, 100);
+
+            resetConfirmArmed = false;
+            const resetBtn = document.getElementById('btnResetDefault');
+            if (resetBtn) resetBtn.textContent = '↺ Khôi phục mặc định';
+
+            updateEditorPhotoPreviews();
+            applyPhotoDisplaySettings();
+            document.getElementById('editorModal').classList.remove('hidden');
+        }
+
+        function closeEditorModal(event) {
+            if (event) event.stopPropagation();
+            applyPhotoDisplaySettings(currentContent);
+            document.getElementById('editorModal').classList.add('hidden');
+        }
+
+        async function saveEditorChanges(event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const updated = {
+                groom: document.getElementById('editGroom').value.trim() || DEFAULT_CONTENT.groom,
+                bride: document.getElementById('editBride').value.trim() || DEFAULT_CONTENT.bride,
+                coverFrom: document.getElementById('editCoverFrom').value.trim() || DEFAULT_CONTENT.coverFrom,
+                weddingDate: document.getElementById('editWeddingDate').value.trim() || DEFAULT_CONTENT.weddingDate,
+                coverBadge: document.getElementById('editCoverBadge').value.trim() || DEFAULT_CONTENT.coverBadge,
+                openBtn: document.getElementById('editOpenBtn').value.trim() || DEFAULT_CONTENT.openBtn,
+                wishTitle: document.getElementById('editWishTitle').value.trim() || DEFAULT_CONTENT.wishTitle,
+                wishSender: document.getElementById('editWishSender').value.trim() || DEFAULT_CONTENT.wishSender,
+                wishContent: document.getElementById('editWishContent').value.trim() || DEFAULT_CONTENT.wishContent,
+                giftBoxTitle: document.getElementById('editGiftBoxTitle').value.trim() || DEFAULT_CONTENT.giftBoxTitle,
+                giftInsideTitle: document.getElementById('editGiftInsideTitle').value.trim() || DEFAULT_CONTENT.giftInsideTitle,
+                giftInsideContent: document.getElementById('editGiftInsideContent').value.trim() || DEFAULT_CONTENT.giftInsideContent,
+                coverPhotoFit: document.getElementById('editCoverPhotoFit').value || 'cover',
+                coverPhotoPosX: clampNumber(document.getElementById('editCoverPhotoPosX').value, 0, 100, 50),
+                coverPhotoPosY: clampNumber(document.getElementById('editCoverPhotoPosY').value, 0, 100, 15),
+                coverPhotoZoom: clampNumber(document.getElementById('editCoverPhotoZoom').value, 100, 180, 100),
+                mainPhotoFit: document.getElementById('editMainPhotoFit').value || 'square',
+                mainPhotoFitCustomized: true,
+                mainPhotoPosX: clampNumber(document.getElementById('editMainPhotoPosX').value, 0, 100, 50),
+                mainPhotoPosY: clampNumber(document.getElementById('editMainPhotoPosY').value, 0, 100, 15),
+                mainPhotoZoom: clampNumber(document.getElementById('editMainPhotoZoom').value, 100, 180, 100)
+            };
+
+            const syncedCloud = await persistContentConfig(updated);
+            document.getElementById('editorModal').classList.add('hidden');
+            triggerHeartExplosionEffect(null, null);
+            showToast(syncedCloud ? '✅ Đã lưu toàn bộ nội dung lên đám mây! 💖' : '✅ Đã lưu toàn bộ nội dung thành công! 💖');
+        }
+
+        async function resetDefaultContent(event) {
+            if (event) event.stopPropagation();
+            const resetBtn = document.getElementById('btnResetDefault');
+
+            if (!resetConfirmArmed) {
+                resetConfirmArmed = true;
+                if (resetBtn) resetBtn.textContent = '⚠️ Bấm lần nữa để xác nhận';
+                if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+                resetConfirmTimer = setTimeout(() => {
+                    resetConfirmArmed = false;
+                    if (resetBtn) resetBtn.textContent = '↺ Khôi phục mặc định';
+                }, 4000);
+                return;
+            }
+
+            resetConfirmArmed = false;
+            if (resetBtn) resetBtn.textContent = '↺ Khôi phục mặc định';
+            await persistContentConfig({ ...DEFAULT_CONTENT });
+            openEditorModal();
+            showToast('↺ Đã khôi phục nội dung chữ về mặc định!');
+        }
+
+        /* ===================================================================
+         * 5. QUẢN LÝ GHÉP ẢNH (NÉN ẢNH + SUPABASE + DỰ PHÒNG CỤC BỘ)
+         * =================================================================== */
+        let activeUploadSlot = null;
+        const sharedPhotoInput = document.getElementById('sharedPhotoInput');
+
+        function openPhotoPicker(slotKey, event) {
+            if (event) event.stopPropagation();
+            if (isAutoScrolling) toggleAutoScroll(false);
+            activeUploadSlot = slotKey;
+            sharedPhotoInput.value = '';
+            sharedPhotoInput.click();
+        }
+
+        function compressImageFile(file, maxSize = 1280, quality = 0.84) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxSize || h > maxSize) {
+                            if (w > h) {
+                                h = Math.round((h * maxSize) / w);
+                                w = maxSize;
+                            } else {
+                                w = Math.round((w * maxSize) / h);
+                                h = maxSize;
+                            }
+                        }
+                        const offCanvas = document.createElement('canvas');
+                        offCanvas.width = w;
+                        offCanvas.height = h;
+                        offCanvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        offCanvas.toBlob(
+                            (blob) => (blob ? resolve(blob) : reject(new Error('Không thể nén ảnh'))),
+                            'image/jpeg',
+                            quality
+                        );
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function blobToDataURL(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        function setSlotLoading(slotKey, isLoading) {
+            const container = document.querySelector(`[data-slot="${slotKey}"] .photo-box`);
+            if (!container) return;
+            const existing = container.querySelector('.slot-loading-overlay');
+            if (isLoading && !existing) {
+                const overlay = document.createElement('div');
+                overlay.className = 'slot-loading-overlay';
+                overlay.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xl"></i><span>Đang lưu ảnh...</span>';
+                container.appendChild(overlay);
+            } else if (!isLoading && existing) {
+                existing.remove();
+            }
+        }
+
+        function applyPhotoToSlotDOM(slotKey, imageUrl) {
+            const card = document.querySelector(`[data-slot="${slotKey}"]`);
+            if (!card) return;
+
+            const imgEl = card.querySelector('.uploaded-img');
+            const svgEl = card.querySelector('.default-svg');
+            const autoBtn = card.querySelector('.photo-auto-align-btn');
+
+            if (imageUrl && (imageUrl.startsWith('http') || imageUrl.startsWith('data:image/') || imageUrl.startsWith('blob:'))) {
+                slotImageUrlMap[slotKey] = imageUrl;
+                if (slotKey === 'gift-photo') card.classList.remove('hidden');
+                if (imgEl) {
+                    imgEl.src = imageUrl;
+                    imgEl.classList.remove('hidden');
+                }
+                if (svgEl) svgEl.classList.add('hidden');
+                if (autoBtn) autoBtn.classList.remove('hidden');
+            } else {
+                slotImageUrlMap[slotKey] = '';
+                if (slotKey === 'gift-photo') card.classList.add('hidden');
+                if (imgEl) {
+                    imgEl.removeAttribute('src');
+                    imgEl.classList.add('hidden');
+                }
+                if (svgEl) svgEl.classList.remove('hidden');
+                if (autoBtn) autoBtn.classList.add('hidden');
+            }
+
+            applyPhotoDisplaySettings();
+            updateEditorPhotoPreviews();
+        }
+
+        async function clearSlotPhoto(slotKey, event) {
+            if (event) event.stopPropagation();
+            saveLocalPhoto(slotKey, '');
+            applyPhotoToSlotDOM(slotKey, '');
+
+            if (supabaseClient && isCloudAvailable) {
+                try {
+                    await supabaseClient
+                        .from('wedding_photos')
+                        .upsert({
+                            slot_key: slotKey,
+                            image_url: '',
+                            caption: '',
+                            updated_at: new Date().toISOString()
+                        }, { onConflict: 'slot_key' });
+                } catch {
+                    activateLocalFallbackMode();
+                }
+            }
+            showToast('🗑️ Đã xóa ảnh về mặc định!');
+        }
+
+        sharedPhotoInput.addEventListener('change', async function (event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file || !activeUploadSlot) return;
+
+            const slotKey = activeUploadSlot;
+            setSlotLoading(slotKey, true);
+
+            try {
+                const compressedBlob = await compressImageFile(file);
+
+                if (supabaseClient && isCloudAvailable) {
+                    try {
+                        const filePath = `${slotKey}-${Date.now()}.jpg`;
+                        const { error: uploadError } = await supabaseClient.storage
+                            .from(STORAGE_BUCKET)
+                            .upload(filePath, compressedBlob, { contentType: 'image/jpeg', upsert: true });
+
+                        if (uploadError) throw uploadError;
+
+                        const { data: urlData } = supabaseClient.storage
+                            .from(STORAGE_BUCKET)
+                            .getPublicUrl(filePath);
+
+                        const publicUrl = urlData.publicUrl;
+                        const { error: dbError } = await supabaseClient
+                            .from('wedding_photos')
+                            .upsert({
+                                slot_key: slotKey,
+                                image_url: publicUrl,
+                                caption: '',
+                                updated_at: new Date().toISOString()
+                            }, { onConflict: 'slot_key' });
+
+                        if (dbError) throw dbError;
+
+                        saveLocalPhoto(slotKey, publicUrl);
+                        applyPhotoToSlotDOM(slotKey, publicUrl);
+                        if (slotKey === 'cover-photo' || slotKey === 'main-wedding-photo') {
+                            await autoAlignPhoto(slotKey, null, true);
+                        }
+                        triggerHeartExplosionEffect(null, document.querySelector(`[data-slot="${slotKey}"]`));
+                        showToast('✅ Đã lưu & tự căn chỉnh ảnh thành công! 💖');
+                        return;
+                    } catch {
+                        activateLocalFallbackMode();
+                    }
+                }
+
+                // Lưu dự phòng cục bộ dạng Data URL đã nén nhẹ
+                const localBlob = await compressImageFile(file, 960, 0.78);
+                const dataUrl = await blobToDataURL(localBlob);
+                saveLocalPhoto(slotKey, dataUrl);
+                applyPhotoToSlotDOM(slotKey, dataUrl);
+                if (slotKey === 'cover-photo' || slotKey === 'main-wedding-photo') {
+                    await autoAlignPhoto(slotKey, null, true);
+                }
+                triggerHeartExplosionEffect(null, document.querySelector(`[data-slot="${slotKey}"]`));
+                showToast('✅ Đã gắn & tự căn chỉnh ảnh thành công! 💖');
+            } catch {
+                showToast('❌ Không thể đọc tệp ảnh này, vui lòng thử chọn ảnh khác!');
+            } finally {
+                setSlotLoading(slotKey, false);
+            }
+        });
+
+        async function loadDataFromStorageAndCloud() {
+            // 1. Tải trước dữ liệu cục bộ để hiển thị ngay lập tức
+            const localCfg = readLocalJSON(LOCAL_CONTENT_KEY, null);
+            if (localCfg) {
+                let changed = false;
+                if (localCfg.wishContent === OLD_SHORT_WISH) {
+                    localCfg.wishContent = DEFAULT_CONTENT.wishContent;
+                    changed = true;
+                }
+                if (!localCfg.mainPhotoFitCustomized && localCfg.mainPhotoFit !== 'square') {
+                    localCfg.mainPhotoFit = 'square';
+                    changed = true;
+                }
+                if (changed) writeLocalJSON(LOCAL_CONTENT_KEY, localCfg);
+            }
+            applyContentToDOM(localCfg || DEFAULT_CONTENT);
+
+            const localPhotos = readLocalJSON(LOCAL_PHOTOS_KEY, {});
+            ['cover-photo', 'main-wedding-photo', 'gift-photo'].forEach((key) => {
+                if (localPhotos[key]) applyPhotoToSlotDOM(key, localPhotos[key]);
+            });
+
+            // 2. Đồng bộ từ Supabase nếu có kết nối
+            if (!supabaseClient || !isCloudAvailable) return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from('wedding_photos')
+                    .select('*');
+
+                if (error) throw error;
+                if (Array.isArray(data)) {
+                    data.forEach((row) => {
+                        if (row.slot_key === 'card-content-config' && row.caption) {
+                            try {
+                                const parsed = JSON.parse(row.caption);
+                                if (parsed && parsed.wishContent === OLD_SHORT_WISH) {
+                                    parsed.wishContent = DEFAULT_CONTENT.wishContent;
+                                }
+                                if (parsed && !parsed.mainPhotoFitCustomized && parsed.mainPhotoFit !== 'square') {
+                                    parsed.mainPhotoFit = 'square';
+                                }
+                                applyContentToDOM(parsed);
+                                writeLocalJSON(LOCAL_CONTENT_KEY, currentContent);
+                            } catch {
+                                // Bỏ qua JSON lỗi
+                            }
+                        } else if (['cover-photo', 'main-wedding-photo', 'gift-photo'].includes(row.slot_key)) {
+                            if (row.image_url) {
+                                saveLocalPhoto(row.slot_key, row.image_url);
+                                applyPhotoToSlotDOM(row.slot_key, row.image_url);
+                            }
+                        }
+                    });
+                }
+            } catch {
+                activateLocalFallbackMode();
+            }
+        }
+
+        /* ===================================================================
+         * 6. MỞ THIỆP, HIỆU ỨNG LỜI CHÚC KHI CUỘN, MỞ HỘP QUÀ & MỞ QUÀ LẠI
+         * =================================================================== */
+        let isInvitationOpened = false;
+        let wishScrollObserver = null;
+        let wishRevealTimers = [];
+
+        /**
+         * Chia nội dung lời chúc thành từng đoạn để xuất hiện lần lượt khi cuộn
+         */
+        function renderWishParagraphs(wishText) {
+            const container = document.getElementById('wishContentContainer');
+            if (!container) return;
+
+            const normalized = String(wishText || '').replace(/\r\n/g, '\n').trim();
+            const blocks = normalized
+                .split(/\n{2,}/)
+                .map((b) => b.trim())
+                .filter(Boolean);
+            const paragraphs = blocks.length > 0 ? blocks : [normalized];
+
+            container.innerHTML = '';
+            paragraphs.forEach((paraText) => {
+                const p = document.createElement('p');
+                p.className = 'wish-para-reveal whitespace-pre-line';
+                p.textContent = paraText;
+                container.appendChild(p);
+            });
+
+            if (isInvitationOpened) {
+                refreshWishScrollReveal();
+            }
+        }
+
+        function clearWishRevealTimers() {
+            wishRevealTimers.forEach((id) => clearTimeout(id));
+            wishRevealTimers = [];
+        }
+
+        function resetWishRevealStates() {
+            clearWishRevealTimers();
+            if (wishScrollObserver) {
+                wishScrollObserver.disconnect();
+            }
+            const targets = document.querySelectorAll('#wishCardContainer, .wish-para-reveal, #wishFooterContainer');
+            targets.forEach((el) => el.classList.remove('wish-visible'));
+        }
+
+        /**
+         * Khởi tạo IntersectionObserver cho khung lời chúc, từng đoạn và dòng chữ ký
+         */
+        function refreshWishScrollReveal() {
+            clearWishRevealTimers();
+            if (wishScrollObserver) {
+                wishScrollObserver.disconnect();
+            }
+
+            const targets = Array.from(document.querySelectorAll('#wishCardContainer, .wish-para-reveal, #wishFooterContainer'));
+            if (targets.length === 0) return;
+
+            wishScrollObserver = new IntersectionObserver((entries) => {
+                if (!isInvitationOpened) return;
+
+                const newlyVisible = entries
+                    .filter((entry) => entry.isIntersecting && !entry.target.classList.contains('wish-visible'))
+                    .sort((a, b) => targets.indexOf(a.target) - targets.indexOf(b.target));
+
+                newlyVisible.forEach((entry, idx) => {
+                    const timerId = setTimeout(() => {
+                        entry.target.classList.add('wish-visible');
+                    }, idx * 200);
+                    wishRevealTimers.push(timerId);
+                    wishScrollObserver.unobserve(entry.target);
+                });
+            }, {
+                threshold: 0.14,
+                rootMargin: '0px 0px -35px 0px'
+            });
+
+            targets.forEach((el) => {
+                if (!el.classList.contains('wish-visible')) {
+                    wishScrollObserver.observe(el);
+                }
+            });
+        }
+
+        function openInvitation(event) {
+            if (event) event.stopPropagation();
+            playWeddingMusic(true);
+
+            const overlay = document.getElementById('welcomeOverlay');
+            if (overlay) {
+                overlay.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+                setTimeout(() => { overlay.style.display = 'none'; }, 700);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'auto' });
+            resetWishRevealStates();
+            isInvitationOpened = true;
+
+            // Kích hoạt theo dõi cuộn sau khi bìa mở ra để lời chúc hiện dần khi cuộn xuống
+            const startTimer = setTimeout(() => {
+                refreshWishScrollReveal();
+            }, 350);
+            wishRevealTimers.push(startTimer);
+
+            triggerHeartExplosionEffect(null, null);
+        }
+
+        function reopenWelcomeOverlay(event) {
+            if (event) event.stopPropagation();
+            if (isAutoScrolling) toggleAutoScroll(false);
+
+            isInvitationOpened = false;
+            resetWishRevealStates();
+
+            const overlay = document.getElementById('welcomeOverlay');
+            if (overlay) {
+                overlay.style.display = 'flex';
+                void overlay.offsetWidth;
+                overlay.classList.remove('opacity-0', 'pointer-events-none', 'scale-105');
+            }
+            resetGiftBox(null, true);
+            showToast('🎁 Đã mở lại bìa thiệp!');
+        }
+
+        function openGiftBox(event) {
+            if (event) event.stopPropagation();
+            const closedEl = document.getElementById('giftClosedState');
+            const openedEl = document.getElementById('giftOpenedState');
+            if (closedEl) closedEl.classList.add('hidden');
+            if (openedEl) {
+                openedEl.classList.remove('hidden');
+                openedEl.classList.remove('animate-gift-reveal');
+                void openedEl.offsetWidth;
+                openedEl.classList.add('animate-gift-reveal');
+            }
+            triggerHeartExplosionEffect(event, openedEl);
+            showToast('🎉 Ta-da! Chúc mừng hạnh phúc hai bạn! 💖');
+        }
+
+        function resetGiftBox(event, isSilent = false) {
+            if (event) event.stopPropagation();
+            const closedEl = document.getElementById('giftClosedState');
+            const openedEl = document.getElementById('giftOpenedState');
+            if (openedEl) openedEl.classList.add('hidden');
+            if (closedEl) closedEl.classList.remove('hidden');
+            if (!isSilent) showToast('🎁 Đã gói lại hộp quà — bấm để mở lại nhé!');
+        }
+
+        /* ===================================================================
+         * 7. NHẠC NỀN (pham-tinh.mp3) & TỰ ĐỘNG CUỘN MƯỢT
+         * =================================================================== */
+        const weddingMusic = document.getElementById('weddingMusic');
+        const btnToggleMusic = document.getElementById('btnToggleMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        let isMusicPlaying = false;
+        let hasUserInteractedForMusic = false;
+
+        function updateMusicButtonUI(playing) {
+            isMusicPlaying = playing;
+            if (!btnToggleMusic || !musicIcon) return;
+
+            if (playing) {
+                btnToggleMusic.className = 'w-10 h-10 rounded-full bg-[#ff4d6d] text-white font-bold text-sm flex items-center justify-center hover:bg-[#c9184a] transition cursor-pointer shadow-md';
+                musicIcon.className = 'fa-solid fa-compact-disc animate-spin-slow text-base';
+                btnToggleMusic.title = 'Tạm dừng nhạc';
+            } else {
+                btnToggleMusic.className = 'w-10 h-10 rounded-full bg-[#ffe5ec] text-[#ff4d6d] font-bold text-sm flex items-center justify-center hover:bg-[#ff8fab] hover:text-white transition cursor-pointer shadow-sm';
+                musicIcon.className = 'fa-solid fa-music';
+                btnToggleMusic.title = 'Phát nhạc nền';
+            }
+        }
+
+        function playWeddingMusic(showNotice = false) {
+            if (!weddingMusic || isMusicPlaying) return;
+            try {
+                const playPromise = weddingMusic.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        hasUserInteractedForMusic = true;
+                        updateMusicButtonUI(true);
+                        if (showNotice) showToast('🎵 Đang phát nhạc nền đám cưới 💖');
+                    }).catch(() => {
+                        hasUserInteractedForMusic = true;
+                        updateMusicButtonUI(false);
+                    });
+                }
+            } catch {
+                updateMusicButtonUI(false);
+            }
+        }
+
+        function toggleMusic(event) {
+            if (event) event.stopPropagation();
+            hasUserInteractedForMusic = true;
+            if (!weddingMusic) return;
+
+            if (isMusicPlaying) {
+                weddingMusic.pause();
+                updateMusicButtonUI(false);
+                showToast('🔇 Đã tạm dừng nhạc nền');
+            } else {
+                playWeddingMusic(true);
+            }
+        }
+
+        let isAutoScrolling = false;
+        const SCROLL_PIXELS_PER_SEC = 28;
+        let autoScrollRaf = null;
+        let lastScrollTimestamp = 0;
+        let scrollPixelAccum = 0;
+
+        function autoScrollLoop(timestamp) {
+            if (!isAutoScrolling) return;
+            if (!lastScrollTimestamp) lastScrollTimestamp = timestamp;
+            const deltaSec = Math.min((timestamp - lastScrollTimestamp) / 1000, 0.1);
+            lastScrollTimestamp = timestamp;
+
+            scrollPixelAccum += SCROLL_PIXELS_PER_SEC * deltaSec;
+            if (scrollPixelAccum >= 1) {
+                const step = Math.floor(scrollPixelAccum);
+                window.scrollBy(0, step);
+                scrollPixelAccum -= step;
+            }
+
+            const reachedBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 4);
+            if (reachedBottom) {
+                toggleAutoScroll(false);
+                return;
+            }
+            autoScrollRaf = requestAnimationFrame(autoScrollLoop);
+        }
+
+        function toggleAutoScroll(forceState) {
+            isAutoScrolling = typeof forceState === 'boolean' ? forceState : !isAutoScrolling;
+            const btn = document.getElementById('btnAutoScroll');
+
+            if (isAutoScrolling) {
+                lastScrollTimestamp = 0;
+                scrollPixelAccum = 0;
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-pause"></i><span class="hidden sm:inline">Dừng cuộn</span><span class="sm:hidden">Dừng</span>';
+                autoScrollRaf = requestAnimationFrame(autoScrollLoop);
+            } else {
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-play"></i><span class="hidden sm:inline">Tự động cuộn</span><span class="sm:hidden">Cuộn</span>';
+                if (autoScrollRaf) cancelAnimationFrame(autoScrollRaf);
+            }
+        }
+
+        /* ===================================================================
+         * 8. CANVAS HIỆU ỨNG TRÁI TIM BAY & PHÁO HOA KHI CHẠM
+         * =================================================================== */
+        const canvas = document.getElementById('cuteEffectsCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+
+        function resizeCuteCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCuteCanvas);
+        resizeCuteCanvas();
+
+        const floatingHearts = [];
+        const explosionParticles = [];
+        const heartEmojis = ['💖', '💗', '💕', '🌸', '✨', '💍', '🧸', '🎀'];
+
+        for (let i = 0; i < 20; i++) {
+            floatingHearts.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                size: 13 + Math.random() * 14,
+                speedY: 0.35 + Math.random() * 0.65,
+                swayAmp: 0.4 + Math.random() * 0.8,
+                swaySpeed: 0.01 + Math.random() * 0.02,
+                angle: Math.random() * Math.PI * 2,
+                emoji: heartEmojis[Math.floor(Math.random() * heartEmojis.length)],
+                opacity: 0.35 + Math.random() * 0.45
+            });
+        }
+
+        function animateCuteCanvas() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = 0; i < floatingHearts.length; i++) {
+                const p = floatingHearts[i];
+                p.y -= p.speedY;
+                p.angle += p.swaySpeed;
+                p.x += Math.sin(p.angle) * p.swayAmp;
+
+                if (p.y < -30) {
+                    p.y = height + 30;
+                    p.x = Math.random() * width;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = p.opacity;
+                ctx.font = `${p.size}px sans-serif`;
+                ctx.fillText(p.emoji, p.x, p.y);
+                ctx.restore();
+            }
+
+            for (let i = explosionParticles.length - 1; i >= 0; i--) {
+                const ep = explosionParticles[i];
+                ep.x += ep.vx;
+                ep.y += ep.vy;
+                ep.vy += 0.14;
+                ep.alpha -= 0.016;
+                ep.rotation += ep.vRot;
+
+                if (ep.alpha <= 0) {
+                    explosionParticles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, ep.alpha);
+                ctx.translate(ep.x, ep.y);
+                ctx.rotate(ep.rotation);
+                ctx.font = `${ep.size}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(ep.emoji, 0, 0);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animateCuteCanvas);
+        }
+
+        function triggerHeartExplosionEffect(event, element) {
+            if (event) event.stopPropagation();
+            if (!hasUserInteractedForMusic) playWeddingMusic(false);
+
+            let clientX = width / 2;
+            let clientY = height / 2;
+            if (event && typeof event.clientX === 'number' && event.clientX > 0) {
+                clientX = event.clientX;
+                clientY = event.clientY;
+            } else if (element) {
+                const rect = element.getBoundingClientRect();
+                clientX = rect.left + rect.width / 2;
+                clientY = rect.top + rect.height / 2;
+            }
+
+            if (element) {
+                element.classList.remove('photo-pop-active');
+                void element.offsetWidth;
+                element.classList.add('photo-pop-active');
+            }
+
+            const ring = document.createElement('div');
+            ring.className = 'heart-shockwave-ring';
+            ring.style.left = `${clientX}px`;
+            ring.style.top = `${clientY}px`;
+            document.body.appendChild(ring);
+            setTimeout(() => ring.remove(), 850);
+
+            const centerHeart = document.createElement('div');
+            centerHeart.className = 'center-heart-burst';
+            centerHeart.style.left = `${clientX}px`;
+            centerHeart.style.top = `${clientY}px`;
+            centerHeart.textContent = '💖';
+            document.body.appendChild(centerHeart);
+            setTimeout(() => centerHeart.remove(), 900);
+
+            const reactions = [
+                'Trăm năm hạnh phúc! 💖',
+                `${currentContent.groom} ❤️ ${currentContent.bride}`,
+                'Happy Wedding! 💍',
+                'Mãi bên nhau nhé! 🌸',
+                'Chúc mừng hai bạn! 🥂'
+            ];
+            const bubble = document.createElement('div');
+            bubble.className = 'love-reaction-bubble';
+            bubble.style.left = `${clientX}px`;
+            bubble.style.top = `${clientY - 15}px`;
+            bubble.textContent = reactions[Math.floor(Math.random() * reactions.length)];
+            document.body.appendChild(bubble);
+            setTimeout(() => bubble.remove(), 1500);
+
+            const burstIcons = ['💖', '💕', '💗', '🌸', '✨', '💍', '🎀'];
+            for (let i = 0; i < 24; i++) {
+                const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.3;
+                const speed = 2.5 + Math.random() * 5.5;
+                explosionParticles.push({
+                    x: clientX,
+                    y: clientY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 2.2,
+                    size: 16 + Math.random() * 14,
+                    alpha: 1,
+                    rotation: Math.random() * Math.PI,
+                    vRot: (Math.random() - 0.5) * 0.12,
+                    emoji: burstIcons[Math.floor(Math.random() * burstIcons.length)]
+                });
+            }
+        }
+
+        document.addEventListener('click', function (event) {
+            if (
+                event.target.closest('#floatingControls') ||
+                event.target.closest('#editorModal') ||
+                event.target.closest('#btnOpenEditor') ||
+                event.target.closest('button') ||
+                event.target.closest('input') ||
+                event.target.closest('textarea') ||
+                event.target.closest('select')
+            ) {
+                return;
+            }
+            triggerHeartExplosionEffect(event, null);
+        });
+
+        /* ===================================================================
+         * 9. TOAST, REVEAL & KHỞI CHẠY
+         * =================================================================== */
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toastMessage');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3200);
+        }
+
+        function initRevealAndWelcomeHearts() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal-cute').forEach((el) => observer.observe(el));
+
+            const layer = document.getElementById('welcomeHeartsLayer');
+            if (layer) {
+                const icons = ['💖', '💗', '💕', '🌸', '✨', '💍'];
+                for (let i = 0; i < 14; i++) {
+                    const span = document.createElement('span');
+                    span.className = 'welcome-floating-heart';
+                    span.textContent = icons[i % icons.length];
+                    span.style.left = `${5 + Math.random() * 90}%`;
+                    span.style.fontSize = `${16 + Math.random() * 16}px`;
+                    span.style.setProperty('--float-duration', `${7 + Math.random() * 6}s`);
+                    span.style.setProperty('--float-delay', `${Math.random() * 5}s`);
+                    span.style.setProperty('--sway-x', `${(Math.random() - 0.5) * 60}px`);
+                    span.style.setProperty('--heart-opacity', `${0.45 + Math.random() * 0.4}`);
+                    layer.appendChild(span);
+                }
+            }
+        }
+
+        window.onload = function () {
+            initRevealAndWelcomeHearts();
+            initPreviewDragHandlers();
+            animateCuteCanvas();
+            loadDataFromStorageAndCloud();
+        };
+    </script>
+</body>
+</html>
